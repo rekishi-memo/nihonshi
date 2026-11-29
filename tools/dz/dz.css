@@ -1,0 +1,12 @@
+.dz-box{margin:14px 0 18px}
+.dz-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card-2);border:1px solid rgba(212,189,130,.45);border-radius:14px;padding:12px 14px;color:var(--ivory);font-family:inherit;cursor:pointer}
+.dz-play{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(212,189,130,.16);color:var(--gold-bright);font-size:15px}
+.dz-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dz-txt small{font-size:11px;color:var(--gold);letter-spacing:.04em}
+.dz-txt b{font-family:var(--mincho);font-size:15px;font-weight:700;line-height:1.45}
+.dz-frame{display:block;width:100%;height:760px;border:0;border-radius:14px;background:#0E1422}
+.dz-close{display:block;margin:0 0 8px auto;background:none;border:1px solid var(--line);color:var(--ash);border-radius:999px;padding:5px 12px;font-size:12px;font-family:inherit}
+#dzList{margin-bottom:22px}
+.dz-head{margin:4px 0 8px}.dz-head b{display:block;font-family:var(--mincho);color:var(--gold-bright);font-size:16px}.dz-head small{color:var(--ash);font-size:12px}
+.dz-ref{font-size:11px;color:var(--ash);margin:10px 2px -8px}
+.dz-gos{display:flex;flex-direction:column;gap:6px}.dz-go{text-align:left;background:var(--card);border:1px solid var(--line);color:var(--ivory);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:13px}

@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>/*TITLE*/</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E1422;--card:#161F33;--line:rgba(150,176,232,.22);--gold:#D4BD82;--gold-bright:#EFD9A0;--ivory:#E8EBF4;--ivory-dim:#C2CADC;--ash:#828DAA;--jade:#5BC9A4;--mint:99,230,190}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ivory);font-family:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',sans-serif}
+.mincho{font-family:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+.head .k{font-size:11px;letter-spacing:.14em;color:var(--ash)}
+.head h1{font-family:'Shippori Mincho',serif;font-size:20px;font-weight:700;color:var(--gold-bright);margin:4px 0 12px;letter-spacing:.04em}
+.stage{position:relative;width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#efe5cf;box-shadow:0 0 0 1px var(--line),0 12px 40px rgba(0,0,0,.45)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(14,20,34,.35);transition:opacity .3s}
+.big button{width:76px;height:76px;border-radius:50%;border:0;background:rgba(14,20,34,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--gold-bright);font-size:28px;box-shadow:0 0 0 1px rgba(212,189,130,.5)}
+.big.hide{opacity:0;pointer-events:none}
+.bar{position:relative;height:28px;margin-top:10px;touch-action:none}
+.bar .track{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:rgba(150,176,232,.18)}
+.bar .fill{position:absolute;left:0;top:12px;height:4px;border-radius:2px;background:var(--gold)}
+.bar .tick{position:absolute;top:9px;width:2px;height:10px;background:rgba(232,235,244,.35)}
+.bar .knob{position:absolute;top:7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--gold-bright);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.ctl{display:flex;gap:8px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ivory);border-radius:999px;padding:8px 14px;font-size:13px;font-family:inherit}
+.btn.on{border-color:rgba(212,189,130,.6);color:var(--gold-bright)}
+.time{font-size:12px;color:var(--ash);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ivory-dim);border-radius:999px;padding:6px 11px;font-size:12px;font-family:inherit}
+.chip.on{border-color:var(--gold);color:var(--gold-bright);background:rgba(212,189,130,.08)}
+.script{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.85;color:var(--ivory-dim);min-height:64px;display:none}
+.script.show{display:block}
+.note{font-size:11.5px;color:var(--ash);margin-top:10px;line-height:1.7}
+/* 確かめ */
+.quiz{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:none}
+.quiz.show{display:block}
+.quiz h2{font-family:'Shippori Mincho',serif;font-size:16px;color:var(--gold-bright);margin:0 0 4px;font-weight:700}
+.q{margin-top:14px}
+.qt{font-size:14.5px;line-height:1.7}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opt{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ivory);border-radius:12px;padding:10px 14px;font-size:14px;font-family:inherit;text-align:left}
+.opt.ok{border-color:rgba(var(--mint),.8);background:rgba(var(--mint),.12)}
+.opt.ng{border-color:#ff8a80;background:rgba(255,138,128,.10)}
+.fb{font-size:13px;margin-top:8px;line-height:1.7;color:var(--ivory-dim);display:none}
+.fb.show{display:block}
+.fb.why{color:#ffb4aa}
+.ladder{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin-top:10px}
+.slot{border:1.5px dashed rgba(212,189,130,.55);border-radius:10px;padding:9px 12px;min-height:40px;font-size:14px;color:var(--ash)}
+.slot.cur{border-style:solid;border-color:var(--gold-bright);color:var(--ivory)}
+.slot.ok{border-style:solid;border-color:rgba(var(--mint),.8);color:var(--ivory)}
+.lv{font-size:12px;color:var(--ash);width:34px;text-align:right}
+</style></head><body><div class="wrap">
+<div class="head"><a href="index.html" style="font-size:12px;color:#D4BD82;text-decoration:none">← 動く図の一覧</a><div class="k" id="vref" style="margin-top:8px"></div><h1 id="vtitle"></h1></div>
+<div class="stage" id="stage">
+ <svg id="world" viewBox="240 620 435 580" preserveAspectRatio="xMidYMid slice"></svg>
+ <svg id="fx" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" style="pointer-events:none"></svg>
+ <svg id="map" viewBox="60 -83 620 827" preserveAspectRatio="xMidYMid slice"></svg>
+ <div class="big" id="big"><button id="bigBtn" aria-label="再生">▶</button></div>
+</div>
+<div class="bar" id="bar"><div class="track"></div><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
+<div class="row"><div class="ctl"><button class="btn" id="play">▶ 再生</button><button class="btn on" id="voice">声：あり</button><button class="btn" id="scr">台本</button></div><div class="time" id="time">0:00 / 0:00</div></div>
+<div class="chips" id="chips"></div>
+<div class="note" id="vnote" style="display:none;color:#EFD9A0"></div>
+<div class="script mincho" id="script"></div>
+<div class="note" id="vnote2"></div>
+<div class="quiz" id="quiz"><h2>確かめよう</h2><div style="font-size:12px;color:var(--ash)" id="vnq"></div><div id="qs"></div></div>
+</div>
+<script>/*MAPDATA*/</script>
+<script>/*ART*/</script>
+<script>/*SCENE*/</script>
+<script>/*PLAYER*/</script>
+</body></html>
