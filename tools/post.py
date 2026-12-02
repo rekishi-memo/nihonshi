@@ -44,12 +44,18 @@ print('iseisha_link:',_ilink(packs))
 # 教科書の注・図の説明からつくった穴埋め（note_cloze.py）
 from note_cloze import apply as _ncloze
 _ncloze(packs,report=True)
-# 慶應商の過去問からの一問一答・深掘り（keio.py。何度回しても同じものは足さない）
+# 過去問を解いてわかったことの一問一答・深掘り（keio.py。何度回しても同じものは足さない）
 from keio import apply as _keio
 print('keio [一問一答,深掘り]:',_keio(packs))
+# アプリに志望校の名前を出さない（no_school.py）。直せなかったものを表示する
+from no_school import apply as _nosch
+_left=_nosch(packs)
+if _left: print('no_school: 直せなかった所',_left)
 # 過去問に出た回数を一問一答に入れる（apply_freq.py）
 from seiri import apply as _seiri
 print('seiri:',_seiri(packs))
+_left=_nosch(packs)
+if _left: print('no_school（整理する）: 直せなかった所',_left)
 from apply_freq import apply as _freq
 print('freq [なし,1回,頻出(2〜3回),最頻出(4回以上)]:',_freq(packs))
 from fix_ruby import fix_lessons as _fixles
