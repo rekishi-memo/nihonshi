@@ -103,6 +103,9 @@ def apply(packs):
     lessons=[]
     for g in G:
         hs=["<p class='seiri-intro'>まぎらわしい所を、見てわかる形にまとめたカード。色の文字が大事な語。</p>"]
+        # カードの目次（2026-12-02）：タップでそのカードへ（tocb の処理は app/source.html の SEIRI-TOC）
+        if len(g['cards'])>=2:
+            hs.append("<div class='mm-toc'><span class='mm-toc-h'>このページのカード（タップで飛ぶ）</span>"+''.join(f"<button class='tocb' data-c='{c['id']}'>{esc(c['title'])}</button>" for c in g['cards'])+"</div>")
         for c in g['cards']:
             go=''
             if c['id'] in best:
