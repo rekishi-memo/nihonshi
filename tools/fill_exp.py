@@ -1,5 +1,6 @@
-# 空の解説（exp）だけを埋める。すでに書いてある解説は変えない。何度回しても同じ結果になる。
-# 解説の文面は tools/exp/<pack id>.json（{"問題id": "解説"}）に置く。
+# 空だった解説（exp）を埋める。何度回しても同じ結果になる。
+# 解説の文面は tools/exp/<pack id>.json（{"問題id": "解説"}）に置く。json には、もともと解説が空だった問題だけを入れる
+# （もとからある解説は json に入れないので変わらない）。json の問題は json の文面にそろえる。
 # python3 fill_exp.py ../app/source.html [pack id ...]
 import json, re, sys, os
 
@@ -18,10 +19,8 @@ for p in packs:
     Q = {str(q['id']): q for q in p['quiz']}
     for k, v in E.items():
         q = Q[k]  # 存在しない id なら止まる
-        if not (q.get('exp') or '').strip():
+        if q.get('exp') != v:
             q['exp'] = v; n += 1
-        elif q['exp'] != v:
-            pass  # 既存の解説は変えない
 s = s[:m.start(1)] + json.dumps(packs, ensure_ascii=False, indent=1) + s[m.end(1):]
 open(path, 'w', encoding='utf-8').write(s)
 print('filled', n)
