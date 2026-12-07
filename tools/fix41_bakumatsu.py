@@ -36,6 +36,9 @@ for t in b['terms']:
 l = b['lessons'][0]
 l['visual'] = l['visual'].replace("<span>1854.12</span><span>日露和親条約", "<span>1855.2</span><span>日露和親条約")
 
+# 授業01 の深掘り：旧暦の月に西暦の年をつけた「1854年12月」をやめる（アプリ内に日露和親条約＝1854年を残さない）
+l['colHtml'] = l['colHtml'].replace('1854年12月（西暦1855年2月）に', '1855年2月（旧暦では安政元年12月）に')
+
 s = s[:m.start(1)] + json.dumps(packs, ensure_ascii=False, indent=1) + s[m.end(1):]
 open(path, 'w', encoding='utf-8').write(s)
 print('ok')
