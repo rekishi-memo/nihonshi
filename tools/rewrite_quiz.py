@@ -20,6 +20,7 @@ for pid in sys.argv[2:]:
     for r in rows:
         r += [''] * (4 - len(r))
         i, q, a, e = int(r[0]), r[1], r[2], r[3]
+        if i not in Q and q == 'DEL': continue  # 削除済み（再実行）
         if i not in Q: sys.exit(f'{pid} #{i} がない')
         if q == 'DEL':
             dels.add(i); continue
