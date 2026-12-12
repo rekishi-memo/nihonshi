@@ -59,7 +59,8 @@ function procHtml(html,V){ V=[...new Set([...V,...BLOCK])].sort((a,b)=>b.length-
   return out;
 }
 let before=0,after=0;
-for(const p of packs){ const V=vocabFor(p.id); for(const l of p.lessons||[]){ for(const k of ['html','colHtml']){ if(!l[k]) continue; before+=(l[k].match(/class='kw'/g)||[]).length; l[k]=procHtml(l[k],V); after+=(l[k].match(/class='kw'/g)||[]).length; } } }
+// 付箋（<!--fs-->…<!--/fs-->、fusen_kit.py）の中には色づけしない
+for(const p of packs){ const V=vocabFor(p.id); for(const l of p.lessons||[]){ for(const k of ['html','colHtml']){ if(!l[k]) continue; before+=(l[k].match(/class='kw'/g)||[]).length; { const keep=[]; const h0=l[k].replace(/<!--fs-->[\s\S]*?<!--\/fs-->/g,m=>{keep.push(m);return '\u0001FS'+(keep.length-1)+'\u0001';}); l[k]=procHtml(h0,V).replace(/\u0001FS(\d+)\u0001/g,(m,i)=>keep[+i]); } after+=(l[k].match(/class='kw'/g)||[]).length; } } }
 console.log('kw before',before,'after',after);
 packs.sort((a,b)=>(a.order||0)-(b.order||0)); const js=JSON.stringify(packs,null,1);
 if(js.includes('</script')) throw 'script tag in content';
