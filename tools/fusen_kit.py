@@ -123,6 +123,18 @@ def drop_viz(h, cap):
         i = h.find("<div class='viz", j)
     raise AssertionError(('viz', cap))
 
+def drop_box(h, cls, anchor):
+    # <div class='cls'> の箱（思い出そう など）を、中の文字で消す
+    i = h.find(f"<div class='{cls}'")
+    while i >= 0:
+        depth = 0; j = i
+        for m in re.finditer(r'<div\b|</div>', h[i:]):
+            depth += 1 if m.group(0) == '<div' else -1
+            if depth == 0: j = i + m.end(); break
+        if anchor in plain(h[i:j]): return h[:i] + h[j:]
+        i = h.find(f"<div class='{cls}'", j)
+    raise AssertionError((cls, anchor))
+
 BOXES = [r"<div class='nyushi'>[\s\S]*?</div>", r"<div class='point'>[\s\S]*?</div>"]
 
 def apply_lesson(l, sp):
