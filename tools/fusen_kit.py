@@ -139,6 +139,7 @@ def apply_lesson(l, sp):
         k = h.find("<!--flow--><div class='flow next'>")
         h = h[:k] + fs + h[k:] if k >= 0 else h + fs
     l['html'] = h
+    for f in sp.get('vedit', []): l['visual'] = f(l.get('visual') or '')  # 終わりの図のうち、地図など残すものがあるとき
     if sp.get('drop_visual'):  # 授業の終わりの図（中身が付箋と同じ）を消す。「次の授業へ」は post.py が付けなおす
         l['visual'] = re.sub(r"^[\s\S]*?(?=<!--flow-->|$)", '', l.get('visual') or '', count=1)
     l['exam'] = ''
@@ -170,3 +171,32 @@ def add_css(s):
     if m: return s[:m.start()] + CSS + s[m.end():]
     i = s.index('</style>')
     return s[:i] + CSS + s[i:]
+
+
+# ---- セットごとのスクリプトから呼ぶ ----
+TTS_GONE = ('入試では、こう出るよ。', 'では、まとめよう。')
+def main(pid, SPEC, argv):
+    # python3 fusen_<セット>.py ../app/source.html ../app/source.html
+    import json, sys
+    src, out = argv[1], argv[2]
+    s = open(src, encoding='utf-8').read()
+    m = re.search(r'const DEFAULT_PACKS = (\[[\s\S]*?\n\]);', s)
+    packs = json.loads(m.group(1))
+    c = [p for p in packs if p['id'] == pid][0]
+    done = []
+    for i, l in enumerate(c['lessons']):
+        sp = SPEC.get(l['no'])
+        if sp and apply_lesson(l, sp): done.append(i)
+    from apply_flow import apply as _flow
+    _flow([c])
+    s = s[:m.start(1)] + json.dumps(packs, ensure_ascii=False, indent=1) + s[m.end(1):]
+    s = add_css(s)
+    open(out, 'w', encoding='utf-8').write(s)
+    # 消した「入試では」「まとめ」の読み上げ台本の行を消す（out が本物の source.html のときだけ）
+    if out.endswith('app/source.html') and done:
+        t = open('tts_script.json', encoding='utf-8').read(); S = json.loads(t)
+        for i in done:
+            k = f'{pid}:{i}'
+            if k in S: S[k] = [e for e in S[k] if not e[0].startswith(TTS_GONE)]
+        open('tts_script.json', 'w', encoding='utf-8').write(json.dumps(S, ensure_ascii=False, indent=0) + ('\n' if t.endswith('\n') else ''))
+    print('fusen', pid, [c['lessons'][i]['no'] for i in done])
