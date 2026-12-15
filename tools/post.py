@@ -52,8 +52,7 @@ from no_school import apply as _nosch
 _left=_nosch(packs)
 if _left: print('no_school: 直せなかった所',_left)
 # 過去問に出た回数を一問一答に入れる（apply_freq.py）
-from seiri import apply as _seiri
-print('seiri:',_seiri(packs))
+# 「整理する」は 2026-12-15 から seiri_v3.py（中身は seiri_v3_data.py）で作る。古い seiri.py はもうかけない（消したカードとボタンがもどるため）。
 _left=_nosch(packs)
 if _left: print('no_school（整理する）: 直せなかった所',_left)
 from apply_freq import apply as _freq
