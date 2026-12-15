@@ -4,7 +4,7 @@
 # 変えるもの：授業の title・theme・html（付箋 fusen_chusei4_v3.NT、史料ボックス、地図・整理する・流れは今のものを使う）、
 #   深掘り（fusen_chusei4_v3.COL。根拠のある項目だけ）、穴埋めの本文から外した語。
 # 変えないもの：navTitle・unitLink・src・一問一答・用語・年表・論述。
-# 入れたあと source を直接直した所：深掘りの読み（円満井座・坂戸座・結崎座・外山座・坊津）、アユタヤのふりがなを外した。
+# 書き直す前の source（362b1af~1 の app/source.html）にかける。
 import json, re, subprocess, sys, os
 from buildpack import load_rd, rubify_fn, SINGLE
 import chusei4_text, chusei6_text, chusei4_v3_text as T
@@ -47,7 +47,8 @@ for l in c['lessons']:
     assert not re.search(r'\{(JM|SEIRI|FS|SY)', h), k
     l['title'] = d['title']; l['theme'] = d['theme']; l['html'] = h
     l['colTitle'] = COLTITLE if COL[k] else ''
-    l['colHtml'] = ''.join(f"<p><b>■ {t}</b>　{mk(x)}</p>" for t, x in COL[k])
+    ch = ''.join(f"<p><b>■ {mk(t)}</b>　{mk(x)}</p>" for t, x in COL[k])
+    l['colHtml'] = re.sub(r'<ruby>([ァ-ヶー]+)<rt>[^<]*</rt></ruby>', r'\1', ch)  # カタカナにふりがなはいらない
 
 # 穴埋め：CZ（本文から外した語）。確かめてから足す
 CZ = [(0, '両統迭立]]の方式をとり、1317年には両統の交代を提案した（文保の和談）。', '両統迭立]]の方式をとった。'),
