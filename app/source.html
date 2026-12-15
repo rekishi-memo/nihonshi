@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="app-build" content="__APP_BUILD__">
+<meta name="app-changes" content="__APP_CHANGES__">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0E1422">
@@ -607,8 +608,14 @@
   .an3-chips span.on{border-color:var(--gold);color:var(--gold);}
 /*AN3CSS-END*/
 /*UPDCSS-BEGIN*/
-  #updBar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10001;padding:11px 18px;border-radius:24px;border:1px solid var(--gold);background:#141c30;color:var(--ivory);font-family:inherit;font-size:13px;white-space:nowrap;box-shadow:0 12px 32px rgba(0,0,0,.55);cursor:pointer;}
+  #updBar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10001;padding:11px 18px;border-radius:24px;border:1px solid var(--gold);background:#141c30;color:var(--ivory);font-family:inherit;font-size:13px;width:max-content;max-width:calc(100vw - 32px);line-height:1.5;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.55);cursor:pointer;}
   #updBar b{color:var(--gold);margin-left:4px;}
+  #updBar .upd-chg{display:block;font-size:12px;color:var(--ivory-dim);margin-top:3px;}
+  #chgNote{position:relative;margin:2px 0 14px;padding:9px 36px 9px 12px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;line-height:1.6;color:var(--ivory-dim);}
+  #chgNote[hidden]{display:none;}
+  #chgNote p+p{margin-top:4px;}
+  #chgNote .chg-d{color:var(--gold);margin-right:8px;}
+  #chgX{position:absolute;top:4px;right:4px;width:28px;height:28px;border:0;background:none;color:var(--ash);font-size:16px;cursor:pointer;}
 /*UPDCSS-END*/
 /*DZCSS-BEGIN*/
 .dz-box{margin:14px 0 18px}
@@ -693,6 +700,7 @@
     </div>
     <div class="range" id="rangeText" style="margin-top:12px;">—</div>
   </header>
+  <div id="chgNote" hidden></div>
 
   <nav class="sectabs" id="secTabs" role="tablist"></nav>
   <div id="backBar" class="hidden"><button id="backBtn">← もとの授業にもどる</button><button id="backX" aria-label="このボタンを消す" title="このボタンを消す">×</button></div>
@@ -82848,7 +82856,25 @@ window.an3Debug=A3;
 })();
 /*AN3-END*/</script>
 <script>/*UPD-BEGIN*/
+/* 更新のお知らせ（2026-12-15 ユーザー「アプデ入ったらどこが変わったか出るようにして。普通に機能の名前で」）
+   APP_CHANGES に、版を出すたびに先頭へ1つ足す（id は日付。同じ日に2回なら "2026-12-15-2"）。t は変わった所の名前だけ。
+   pack_out.py が先頭の t を <meta name="app-changes"> に入れる → 古い版のアプリは「新しい版があります」と一緒にそれを出す。
+   新しい版を開いたら、まだ見ていない更新を見出しの下に出す（×で消す。見たものは localStorage の nihonshi_changes_seen に記録）。 */
+/*CHANGES-BEGIN*/const APP_CHANGES=[
+ {id:"2026-12-15", d:"12月15日", t:["中世①〜⑥の授業","中世①〜⑥の一問一答","整理する","更新のお知らせ"]}
+];/*CHANGES-END*/
 (function(){ "use strict";
+  const KEY="nihonshi_changes_seen";
+  function esc(x){ return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+  function note(){ const box=document.getElementById("chgNote"); if(!box||!APP_CHANGES.length) return;
+    let seen=null; try{ seen=localStorage.getItem(KEY); }catch(e){}
+    if(seen===APP_CHANGES[0].id) return;
+    let k=APP_CHANGES.findIndex(c=>c.id===seen); if(k<0) k=1;
+    const list=APP_CHANGES.slice(0,k);
+    box.innerHTML=list.map(c=>"<p><span class='chg-d'>更新（"+esc(c.d)+"）</span>"+c.t.map(esc).join("／")+"</p>").join("")+"<button type='button' id='chgX' aria-label='このお知らせを消す'>×</button>";
+    box.hidden=false;
+    document.getElementById("chgX").addEventListener("click",()=>{ try{ localStorage.setItem(KEY,APP_CHANGES[0].id); }catch(e){} box.hidden=true; }); }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",note); else note();
   if(location.protocol==="file:") return;
   const mine=((document.querySelector('meta[name="app-build"]')||{}).content)||"";
   let last=0, shown=false;
@@ -82857,9 +82883,11 @@ window.an3Debug=A3;
       const rd=r.body.getReader(), dec=new TextDecoder(); let txt="";
       while(txt.length<2000){ const x=await rd.read(); if(x.done) break; txt+=dec.decode(x.value,{stream:true}); }
       rd.cancel().catch(()=>{});
-      const m=txt.match(/name="app-build" content="([^"]+)"/);
-      if(m&&mine&&m[1]!==mine&&m[1].indexOf("APP_BUILD")<0) show(); }catch(e){} }
-  function show(){ shown=true; const b=document.createElement("button"); b.id="updBar"; b.type="button"; b.innerHTML="新しい版があります。<b>タップで更新</b>"; b.addEventListener("click",()=>location.reload()); document.body.appendChild(b); }
+      const m=txt.match(/name="app-build" content="([^"]+)"/), c=txt.match(/name="app-changes" content="([^"]*)"/);
+      if(m&&mine&&m[1]!==mine&&m[1].indexOf("APP_BUILD")<0) show(c&&c[1].indexOf("APP_CHANGES")<0?c[1]:""); }catch(e){} }
+  function show(chg){ shown=true; const b=document.createElement("button"); b.id="updBar"; b.type="button";
+    b.innerHTML="新しい版があります。<b>タップで更新</b>"+(chg?"<span class='upd-chg'>変わったところ："+chg+"</span>":"");
+    b.addEventListener("click",()=>location.reload()); document.body.appendChild(b); }
   setTimeout(()=>check(true),4000);
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden) check(false); });
   window.addEventListener("pageshow",e=>{ if(e.persisted) check(true); });

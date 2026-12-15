@@ -14,6 +14,10 @@ t=s[:m.start()]+repl+s[m.end():]
 i=t.rfind('<script>',0,m.start())
 t=t[:i]+'<script>'+pako+'</script>\n'+t[i:]
 # 版の番号（中身から決まる。同じ中身なら同じ番号）。アプリはこれを見て「新しい版があります」を出す（patch_update.py）
+# 更新のお知らせ：APP_CHANGES の先頭（いちばん新しい版）の t を、head の meta に入れる。古い版のアプリは、これを「新しい版があります」と一緒に出す。
+_c=re.search(r'/\*CHANGES-BEGIN\*/const APP_CHANGES=\[\s*\{[^}]*?t:\[([^\]]*)\]',t)
+_chg='・'.join(re.findall(r'"([^"]*)"',_c.group(1))) if _c else ''
+t=t.replace('__APP_CHANGES__',_chg.replace('&','&amp;').replace('"','&quot;').replace('<','&lt;'),1)
 import hashlib
 t=t.replace('__APP_BUILD__',hashlib.md5(t.encode('utf-8')).hexdigest()[:10],1)
 open(out,'w',encoding='utf-8').write(t)
