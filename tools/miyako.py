@@ -35,7 +35,7 @@ def _spot(P,c,r,label,anchor='middle',dy=-7,color=RED):
 def _wrap(title,note,W,H,el):
     svg=f"<svg viewBox='0 0 {_f(W)} {_f(H)}' width='100%' role='img' aria-label='{title}'><rect width='{_f(W)}' height='{_f(H)}' style='fill:{BG};'/>"+''.join(el)+"</svg>"
     cap=f"図 ── {title}"+(f"（{note}）" if note else '')
-    return f"<div class='viz jm'><div class='viz-cap'>{cap}</div><div class='mapwrap'>{svg}</div></div>"
+    return f"<div class='viz jm' style='--ar:{W/H:.3f}'><div class='viz-cap'>{cap}</div><div class='mapwrap'>{svg}</div></div>"
 
 def heijo():
     # 平城京：右京4坊＋左京4坊、一条〜九条。外京＝左京の五〜七坊の一条〜五条。宮は一条〜二条の中央2坊
@@ -95,56 +95,47 @@ def fujiwara():
     return _wrap('藤原京のつくり','宮が京のまん中にある（平城京・平安京は北のまん中）。大和三山が京の中に入る。大きさは約5.3km四方とする説による',W,H,el)
 
 def kamakura():
-    # 鎌倉のつくり（模式図）。三方を山、南は海。出入り口は山を切りひらいた「切通し」だけ。
-    # 位置は経度・緯度（おおよそ）を、そのまま縦横に写した。山は帯で描いた模式。
-    lon0,lat1,kx,ky=139.519,35.343,91.0*58,111.0*58   # 1km＝58px
-    def p(lon,lat): return ((lon-lon0)*kx+14,(lat1-lat)*ky+14)
-    W,H=p(139.586,0)[0]+14,p(0,35.2915)[1]
-    def path(pts,close=False):
-        P=[p(*q) for q in pts]; d='M'+' '.join(f"{_f(x)} {_f(y)}" for x,y in P[:1])
-        # 角をまるめる（中点を通る2次曲線）
-        for i in range(1,len(P)-1):
-            mx,my=(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2
-            d+=f" Q{_f(P[i][0])} {_f(P[i][1])} {_f(mx)} {_f(my)}"
-        d+=f" L{_f(P[-1][0])} {_f(P[-1][1])}"
-        return d+(' Z' if close else '')
-    el=[f"<rect width='{_f(W)}' height='{_f(H)}' style='fill:#1C2440;'/>"]
-    # 山（谷をかこむ帯）。切通しの所は、あとで道を上に描く
-    hills=[(139.531,35.3045),(139.530,35.3130),(139.532,35.3215),(139.539,35.3265),(139.546,35.3300),(139.553,35.3320),(139.561,35.3325),(139.570,35.3310),(139.576,35.3255),(139.574,35.3170),(139.570,35.3080),(139.566,35.2990)]
-    el.append(f"<path d='{path(hills)}' style='fill:none;stroke:#3E5A44;stroke-width:30;stroke-linecap:round;stroke-linejoin:round;opacity:.9;'/>")
-    # 海（相模湾）
-    shore=[(139.514,35.3030),(139.519,35.3022),(139.5255,35.3008),(139.532,35.3055),(139.540,35.3088),(139.548,35.3100),(139.556,35.3082),(139.562,35.3042),(139.5655,35.3002),(139.575,35.2988),(139.591,35.2988)]
-    el.append(f"<path d='{path(shore)} L{_f(W)} {_f(H)} L0 {_f(H)} Z' style='fill:#0F1626;stroke:{GOLD};stroke-width:1;'/>")
-    el.append(_t(*p(139.5745,35.3345),'山',10,'#9CC5A1','middle',False))
-    # 切通し（7つ）：名前、場所、外へ向かう向き（dx,dy）、行き先
-    # 名前、場所、外へ向かう向き（dx,dy）、行き先、字の置き方（anchor, 線の外のはしからのずらし x,y）
-    kiri=[('極楽寺坂',139.5315,35.3090,-1,0,'','end',-4,4),('大仏坂',139.5310,35.3200,-1,-.3,'','end',-4,4),
-          ('化粧坂',139.5420,35.3285,-.5,-1,'','end',-2,-2),('亀ヶ谷坂',139.5490,35.3312,0,-1,'','end',-5,4),
-          ('巨福呂坂',139.5555,35.3322,.2,-1,'','start',5,4),('朝比奈',139.5735,35.3285,1,-.3,'六浦の港へ','start',5,4),
-          ('名越',139.5725,35.3100,1,0,'三浦へ','start',5,4)]
-    for name,lon,lat,dx,dy,to,anc,ox,oy in kiri:
-        x,y=p(lon,lat); n=(dx*dx+dy*dy)**.5; ux,uy=dx/n,dy/n
-        el.append(f"<line x1='{_f(x-ux*20)}' y1='{_f(y-uy*20)}' x2='{_f(x+ux*20)}' y2='{_f(y+uy*20)}' style='stroke:{GOLD};stroke-width:3;stroke-linecap:round;'/>")
-        tx,ty=x+ux*20+ox,y+uy*20+oy
-        el.append(_t(tx,ty,name,10,TXT,anc))
-        if to: el.append(_t(tx,ty+13,to,9,DIM,anc,False))
-    # 若宮大路（海岸の鳥居から八幡宮まで、まっすぐ）
-    a,b=p(139.5482,35.3102),p(139.5560,35.3240)
-    el.append(f"<line x1='{_f(a[0])}' y1='{_f(a[1])}' x2='{_f(b[0])}' y2='{_f(b[1])}' style='stroke:{GOLD};stroke-width:3.2;'/>")
-    m=p(139.5530,35.3170); el.append(_t(m[0]+7,m[1],'若宮大路',10,GOLD,'start'))
-    def spot(lon,lat,label,anchor='start',dy=4,sub=None):
-        x,y=p(lon,lat); r=[f"<rect x='{_f(x-4)}' y='{_f(y-4)}' width='8' height='8' style='fill:{RED};stroke:{BG};stroke-width:1;'/>"]
-        tx=x+(7 if anchor=='start' else (-7 if anchor=='end' else 0)); ty=y+(dy if anchor!='middle' else -8)
-        r.append(_t(tx,ty,label,10.5,TXT,anchor))
-        if sub: r.append(_t(tx,ty+12,sub,9,DIM,anchor,False))
-        return r
-    el+=spot(139.5565,35.3259,'鶴岡八幡宮','middle')
-    el+=spot(139.5612,35.3250,'幕府（大倉御所）','start',12)
-    el+=spot(139.5357,35.3167,'大仏','start',4,'高徳院')
-    el+=spot(139.5580,35.3408,'建長寺','start',4)
-    el+=spot(139.5462,35.3408,'円覚寺','end',4)
-    el+=spot(139.5600,35.3010,'和賀江島','start',4,'港（1232年）')
-    el.append(_t(*p(139.542,35.3070),'由比ヶ浜',10,DIM,'middle',False))
-    el.append(_t(*p(139.548,35.2995),'相模湾',11,DIM,'middle',False))
-    el.append(_t(*p(139.5205,35.3415),'北',10,DIM,'start',False))
+    # 鎌倉のつくり（模式図）。三方を山、南は海。外への道は山を切りひらいた「切通し」だけ。
+    # 2026-12-16 描き直し（ユーザー「幕府の図汚い」）：ほかの地図と同じ色（海・陸・海岸線）で、山は小さな山の形を弧に並べ、
+    # 切通しはその切れ目を通る細い道で描く。名前は本文に出てくるもの（幕府・切通し・相模湾）だけ。位置はおおよそ。
+    import math
+    W,H=330.0,250.0
+    SEA='#0F1626'; LAND='#263250'; COAST='#A88E4E'
+    el=[f"<rect width='{_f(W)}' height='{_f(H)}' style='fill:{LAND};'/>"]
+    # 山：谷をかこむ弧の帯（切通しの所で切れる）。帯の上に小さな山の形をならべて、山とわかるように
+    cx,cy,rx,ry=166,203,118,140
+    def at(deg,k): t=math.radians(deg); return cx+rx*k*math.cos(t), cy+ry*k*math.sin(t)
+    gaps=[198,217,239,256,273,317,343]   # 切通し（極楽寺坂・大仏坂・化粧坂・亀ヶ谷坂・巨福呂坂・朝比奈・名越のあたり）
+    n=120; P=[at(176+(364-176)*q/n,1.0) for q in range(n+1)]
+    el.append(f"<path d='M{' L'.join(_f(x)+' '+_f(y) for x,y in P)}' style='fill:none;stroke:#2F4A3C;stroke-width:28;stroke-linecap:round;stroke-linejoin:round;'/>")
+    # 切通しの切れ目（山の帯を、細く陸の色で切る）
+    for g in gaps:
+        x0,y0=at(g,0.86); x1,y1=at(g,1.14)
+        el.append(f"<path d='M{_f(x0)} {_f(y0)} L{_f(x1)} {_f(y1)}' style='fill:none;stroke:{LAND};stroke-width:8;stroke-linecap:butt;'/>")
+    peaks=[]
+    for k,off in [(1.05,0),(0.955,2.3)]:
+        d=177+off
+        while d<=362:
+            if min(abs(d-g) for g in gaps)>3.6: peaks.append(at(d,k))
+            d+=4.8
+    for x,y in sorted(peaks,key=lambda q:q[1]):
+        w,h=5,6
+        el.append(f"<path d='M{_f(x-w)} {_f(y+h/2)} L{_f(x)} {_f(y-h/2)} L{_f(x+w)} {_f(y+h/2)} Z' style='fill:#4A6B57;stroke:#2F4A3C;stroke-width:.7;stroke-linejoin:round;'/>")
+        el.append(f"<path d='M{_f(x-w*.6)} {_f(y+h*.1)} L{_f(x)} {_f(y-h/2)}' style='fill:none;stroke:#8DAE93;stroke-width:.9;stroke-linecap:round;'/>")
+    # 切通し：切れ目を通って外へ出る道
+    for g in gaps:
+        x0,y0=at(g,0.8); x1,y1=at(g,1.19)
+        el.append(f"<path d='M{_f(x0)} {_f(y0)} L{_f(x1)} {_f(y1)}' style='fill:none;stroke:{GOLD};stroke-width:2;stroke-linecap:round;'/>")
+    x,y=at(317,1.19); el.append(_t(x+5,y+4,'切通し',10.5,GOLD,'start'))
+    x,y=at(217,1.19); el.append(_t(x-5,y+4,'切通し',10.5,GOLD,'end'))
+    # 海（由比ヶ浜のゆるい弓なり。両はしに稲村ヶ崎と飯島の出っぱり）
+    shore="M0 214 C25 216 40 213 52 204 C100 187 228 187 282 202 C296 207 312 212 330 213"
+    el.append(f"<path d='{shore} L330 250 L0 250 Z' style='fill:{SEA};'/>")
+    el.append(f"<path d='{shore}' style='fill:none;stroke:{COAST};stroke-width:1.4;stroke-linejoin:round;'/>")
+    for y,x0,x1 in [(222,70,130),(230,190,250),(238,110,160)]:
+        el.append(f"<path d='M{x0} {y} q{(x1-x0)/4:.1f} -3 {(x1-x0)/2:.1f} 0 t{(x1-x0)/2:.1f} 0' style='fill:none;stroke:#23304C;stroke-width:1.2;stroke-linecap:round;'/>")
+    # 幕府（谷のまん中より少し北東）
+    el.append(f"<circle cx='180' cy='132' r='4' style='fill:{RED};stroke:{SEA};stroke-width:1.2;'/>")
+    el.append(_t(180,121,'幕府',11.5,TXT,'middle'))
+    el.append(_t(166,236,'海（相模湾）',10.5,DIM,'middle',False))
     return _wrap('鎌倉のつくり','三方を山、南は海。外への道は、山を切りひらいた切通しだけ。模式図で、位置はおおよそ',W,H,el)

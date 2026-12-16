@@ -232,4 +232,5 @@ def jmap(title,bbox,points=(),routes=(),areas=(),note='',legend_cols=None,base=N
           "<path d='M0,0 L10,5 L0,10 z' style='fill:#E07A5F;'/></marker></defs>")
     svg=(f"<svg viewBox='0 0 {_f(W)} {_f(H)}' width='100%' role='img' aria-label='{title}'>"+defs+''.join(el)+''.join(lines_el)+''.join(dot_el)+''.join(txt)+"</svg>")
     cap=f"地図 ── {title}"+(f"（{note}）" if note else '')
-    return f"<div class='viz jm'><div class='viz-cap'>{cap}</div><div class='mapwrap'>{svg}</div><div class='jm-src'>出典：地球地図日本（国土地理院）・Natural Earth</div></div>"
+    # --ar＝地図の横÷縦。縦長の地図が高さ（68vh）で細くなるとき、枠の幅も地図に合わせる（左右にすきまを出さない）
+    return f"<div class='viz jm' style='--ar:{W/H:.3f}'><div class='viz-cap'>{cap}</div><div class='mapwrap'>{svg}</div><div class='jm-src'>出典：地球地図日本（国土地理院）・Natural Earth</div></div>"
