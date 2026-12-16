@@ -47,7 +47,7 @@ class Player{
   /* 横向き：動画（4:3）と下の章の列が画面の高さに入る幅にする。拡大（zoom）のぶんを割って px で決める
      （CSS の vh は、拡大した箱の中で Safari と Chrome の効き方が違うので使わない）（2026-12-16） */
   fitLand(){ const el=this.el; if(!matchMedia("(orientation:landscape)").matches){ el.style.maxWidth=""; return; }
-    let z=1; for(let e=el;e&&e!==document.documentElement;e=e.parentElement){ const v=parseFloat(getComputedStyle(e).zoom); if(v&&v!==1) z*=v; }
+    const w=el.closest(".wrap"), z=(w&&parseFloat(getComputedStyle(w).getPropertyValue("--z")))||1;   // 拡大率は CSS の --z から（Safari は zoom を読みとれないことがある）
     el.style.maxWidth=Math.max(300,Math.round((innerHeight/z-150)*4/3))+"px"; }
   prep(){ const S=this.S; this.byId={};
     for(const o of S.objs){ if(o.id) this.byId[o.id]=o;
