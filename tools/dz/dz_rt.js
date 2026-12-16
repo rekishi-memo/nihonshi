@@ -5,12 +5,19 @@ const docCache={};
 function doc(v){ if(!docCache[v.id]) docCache[v.id]=pako.inflate(Uint8Array.from(atob(v.z),c=>c.charCodeAt(0)),{to:"string"}); return docCache[v.id]; }
 const fmt=s=>Math.floor(s/60)+"分"+(s%60?String(s%60).padStart(2,"0")+"秒":"");
 let frames=[];
+// 横向き（iPad・パソコン・スマホの横）：動く図の枠を画面の高さにそろえ、開いたら全部が見える位置へ動かす。
+// 枠の中は、動画を左に高さいっぱいで、題・操作・台本・確かめを右に並べる（tools/dz/patch_dz.py の横向きの CSS）（2026-12-16）
+const land=()=>matchMedia("(orientation:landscape)").matches;
+function zoomOf(el){ let z=1; for(let e=el;e&&e!==document.documentElement;e=e.parentElement){ const v=parseFloat(getComputedStyle(e).zoom); if(v&&v!==1) z*=v; } return z; }
+function fit(f){ if(!land()) return false; f.style.height=Math.max(280,Math.round(window.innerHeight/zoomOf(f)-12))+"px"; return true; }
+window.addEventListener("resize",()=>{ frames.forEach(f=>{ if(document.body.contains(f)) fit(f); }); });
 function stopAll(except){ frames.forEach(f=>{ if(f!==except){ try{ f.contentWindow.postMessage({dzStop:1},"*"); }catch(e){} } }); }
 function open(box,v){
   box.innerHTML="";
   const close=document.createElement("button"); close.className="dz-close"; close.textContent="× 閉じる";
   const f=document.createElement("iframe"); f.className="dz-frame"; f.title=v.title; f.setAttribute("allow","autoplay");
   f.srcdoc=doc(v); box.appendChild(close); box.appendChild(f); frames.push(f);
+  if(fit(f)) setTimeout(()=>f.scrollIntoView({block:"center",behavior:"smooth"}),80);
   close.addEventListener("click",()=>{ frames=frames.filter(x=>x!==f); box.innerHTML=""; box.appendChild(card(v,box)); });
 }
 function card(v,box){
@@ -20,7 +27,7 @@ function card(v,box){
 }
 window.addEventListener("message",e=>{ const d=e.data; if(!d||!d.dz) return;
   const f=frames.find(x=>x.contentWindow===e.source); if(!f) return;
-  if(d.h) f.style.height=(d.h+4)+"px";
+  if(d.h&&!fit(f)) f.style.height=(d.h+4)+"px";
   if(d.play){ if(typeof ttsStop==="function") ttsStop(); stopAll(f); } });
 // 授業：決めた語のある段落のすぐ下に置く（段落 <p> ではないので、読み上げには入らない）
 window.dzMount=function(body){ frames=frames.filter(f=>document.body.contains(f));

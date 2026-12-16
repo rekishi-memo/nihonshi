@@ -55,7 +55,9 @@ class Player{
         o._p=pts; } } }
   size(){ const st=this.q(".an3-stage"), w=st.clientWidth, h=st.clientHeight, zr=w?Math.max(1,st.getBoundingClientRect().width/w):1, dpr=Math.min((window.devicePixelRatio||1)*zr,3);   // 拡大（zoom）されているぶん、細かく描く
     this.W=w; this.H=h; this.cv.width=Math.round(w*dpr); this.cv.height=Math.round(h*dpr); this.cv.style.width=w+"px"; this.cv.style.height=h+"px"; this.g.setTransform(dpr,0,0,dpr,0,0); }
-  toggle(){ this.play=!this.play; if(this.play){ if(this.t>=this.S.dur-0.05) this.t=0; this.last=performance.now(); this.loop(); } else cancelAnimationFrame(this.raf); this.ui(); }
+  toggle(){ this.play=!this.play; if(this.play){ if(this.t>=this.S.dur-0.05) this.t=0; this.last=performance.now(); this.loop(); } else cancelAnimationFrame(this.raf); this.ui();
+    /* 横向き：再生したら、動画が画面に全部入る位置まで動かす（2026-12-16 ユーザー「横画面だとまともに見れない」） */
+    if(this.play&&matchMedia("(orientation:landscape)").matches){ const st=this.q(".an3-stage"); if(st){ const r=st.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) st.scrollIntoView({block:"center",behavior:"smooth"}); } } }
   seek(t){ this.t=cl(t,0,this.S.dur); this.last=performance.now(); this.draw(); }
   loop(){ this.raf=requestAnimationFrame(now=>{ if(!this.play) return; this.t+=Math.min(0.1,(now-this.last)/1000); this.last=now;
     if(this.t>=this.S.dur){ this.t=this.S.dur; this.play=false; this.draw(); this.ui(); return; } this.draw(); this.loop(); }); }

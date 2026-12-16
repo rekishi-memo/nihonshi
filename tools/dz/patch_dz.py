@@ -29,7 +29,7 @@ def build_doc(name):
     h=h.replace('/*TITLE*/',title)
     h=re.sub(r'<a href="index\.html"[^>]*>← 動く図の一覧</a>','',h)   # 試作ページへの戻り口は、アプリでは使わない
     # アプリの中（授業の幅）は狭いので、余白と操作ボタンを詰める。「（試作）」の文字も外す
-    h=h.replace('</style>','.wrap{padding:6px 2px 24px}.btn{white-space:nowrap;padding:7px 11px;font-size:12.5px}.ctl{gap:6px}.time{font-size:11px;white-space:nowrap}\n</style>',1)
+    h=h.replace('</style>','.wrap{padding:6px 2px 24px}.btn{white-space:nowrap;padding:7px 11px;font-size:12.5px}.ctl{gap:6px}.time{font-size:11px;white-space:nowrap}\n/* 横向き（枠が横長）：動画を左に高さいっぱい、ほかは右に（2026-12-16） */\n@media (min-aspect-ratio:1/1){.wrap{max-width:none;margin:0;padding:8px 8px 24px calc((100vh - 16px)*.75 + 26px)}.stage{position:fixed;left:8px;top:8px;width:calc((100vh - 16px)*.75);height:calc(100vh - 16px);aspect-ratio:auto}.head h1{font-size:22px;margin-bottom:14px}.bar{margin-top:4px}.script{font-size:16px}.qt{font-size:16px}.opt{font-size:15px}.slot{font-size:15px}}\n</style>',1)
     sc=sc.replace('・ 動く図（試作）','・ 動く図')
     mp=json.load(open(os.path.join(D,MAPS.get(name,'map.json')),encoding='utf-8'))
     aud=rd(f'aud_{name}.json')
