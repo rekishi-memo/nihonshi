@@ -6,16 +6,21 @@ function doc(v){ if(!docCache[v.id]) docCache[v.id]=pako.inflate(Uint8Array.from
 const fmt=s=>Math.floor(s/60)+"分"+(s%60?String(s%60).padStart(2,"0")+"秒":"");
 let frames=[];
 // 横向き（iPad・パソコン・スマホの横）：動く図の枠を画面の高さにそろえ、開いたら全部が見える位置へ動かす。
-// 枠の中は、動画を左に高さいっぱいで、題・操作・台本・確かめを右に並べる（tools/dz/patch_dz.py の横向きの CSS）（2026-12-16）
+// 枠の中は、動画を左に高さいっぱいで、題・操作・台本・確かめを右の列に並べる（tools/dz/patch_dz.py の html.land）（2026-12-16）
 const land=()=>matchMedia("(orientation:landscape)").matches;
 function zoomOf(el){ let z=1; for(let e=el;e&&e!==document.documentElement;e=e.parentElement){ const v=parseFloat(getComputedStyle(e).zoom); if(v&&v!==1) z*=v; } return z; }
-function fit(f){ if(!land()) return false; f.style.height=Math.max(280,Math.round(window.innerHeight/zoomOf(f)-12))+"px"; return true; }
+// 枠の高さを決めたら、枠の縦横の比を中へ知らせる（中で px に直して並べる。0＝縦向きのふつうの並び）
+function tell(f,r){ try{ f.contentWindow.postMessage({dzFit:r},"*"); }catch(e){} }
+function fit(f){ if(!land()){ tell(f,0); return false; }
+  f.style.height=Math.max(280,Math.round(window.innerHeight/zoomOf(f)-12))+"px";
+  if(f.clientWidth) tell(f,f.clientHeight/f.clientWidth); return true; }
 window.addEventListener("resize",()=>{ frames.forEach(f=>{ if(document.body.contains(f)) fit(f); }); });
 function stopAll(except){ frames.forEach(f=>{ if(f!==except){ try{ f.contentWindow.postMessage({dzStop:1},"*"); }catch(e){} } }); }
 function open(box,v){
   box.innerHTML="";
   const close=document.createElement("button"); close.className="dz-close"; close.textContent="× 閉じる";
   const f=document.createElement("iframe"); f.className="dz-frame"; f.title=v.title; f.setAttribute("allow","autoplay");
+  f.addEventListener("load",()=>fit(f));
   f.srcdoc=doc(v); box.appendChild(close); box.appendChild(f); frames.push(f);
   if(fit(f)) setTimeout(()=>f.scrollIntoView({block:"center",behavior:"smooth"}),80);
   close.addEventListener("click",()=>{ frames=frames.filter(x=>x!==f); box.innerHTML=""; box.appendChild(card(v,box)); });

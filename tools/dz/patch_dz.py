@@ -29,7 +29,7 @@ def build_doc(name):
     h=h.replace('/*TITLE*/',title)
     h=re.sub(r'<a href="index\.html"[^>]*>← 動く図の一覧</a>','',h)   # 試作ページへの戻り口は、アプリでは使わない
     # アプリの中（授業の幅）は狭いので、余白と操作ボタンを詰める。「（試作）」の文字も外す
-    h=h.replace('</style>','.wrap{padding:6px 2px 24px}.btn{white-space:nowrap;padding:7px 11px;font-size:12.5px}.ctl{gap:6px}.time{font-size:11px;white-space:nowrap}\n/* 横向き（枠が横長）：動画を左に高さいっぱい、ほかは右に（2026-12-16） */\n@media (min-aspect-ratio:1/1){.wrap{max-width:none;margin:0;padding:8px 8px 24px calc((100vh - 16px)*.75 + 26px)}.stage{position:fixed;left:8px;top:8px;width:calc((100vh - 16px)*.75);height:calc(100vh - 16px);aspect-ratio:auto}.head h1{font-size:22px;margin-bottom:14px}.bar{margin-top:4px}.script{font-size:16px}.qt{font-size:16px}.opt{font-size:15px}.slot{font-size:15px}}\n</style>',1)
+    h=h.replace('</style>','.wrap{padding:6px 2px 24px}.btn{white-space:nowrap;padding:7px 11px;font-size:12.5px}.ctl{gap:6px}.time{font-size:11px;white-space:nowrap}\n/* 横向き：動画を左に高さいっぱい、題・操作・台本・確かめは右の列で（右の列だけ動かして読む）。大きさはアプリが枠の縦横の比を知らせ、中で px にして決める（vh・メディアクエリ・fixed は Safari の iframe で効き方が違うので使わない）（2026-12-16） */\nhtml.land,html.land body{overflow:hidden}html.land .wrap{max-width:none;margin:0;padding:8px;display:flex;gap:18px;align-items:flex-start;box-sizing:border-box}html.land .stage{flex:none;aspect-ratio:auto}html.land .dzside{flex:1;min-width:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:4px;box-sizing:border-box}html.land .head h1{font-size:22px;margin-bottom:14px}html.land .bar{margin-top:4px}html.land .script{font-size:16px}html.land .qt{font-size:16px}html.land .opt{font-size:15px}html.land .slot{font-size:15px}\n</style>',1)
     sc=sc.replace('・ 動く図（試作）','・ 動く図')
     mp=json.load(open(os.path.join(D,MAPS.get(name,'map.json')),encoding='utf-8'))
     aud=rd(f'aud_{name}.json')
@@ -43,7 +43,13 @@ def build_doc(name):
 ;(function(){const post=m=>{try{parent.postMessage(Object.assign({dz:1},m),'*');}catch(e){}};
  const sz=()=>post({h:document.documentElement.scrollHeight});try{new ResizeObserver(sz).observe(document.body);}catch(e){}window.addEventListener('load',sz);setTimeout(sz,300);setTimeout(sz,1500);
  aud.addEventListener('play',()=>post({play:1}));const _p=play;play=function(){post({play:1});return _p.apply(this,arguments);};
- window.addEventListener('message',e=>{if(e.data&&e.data.dzStop){try{if(playing)pause();}catch(_){}}});})();
+ const W=document.querySelector('.wrap'),st=document.getElementById('stage'),orig=[...W.children];let side=null,curH=0;
+ const fit=r=>{if(!r){if(!side)return;orig.forEach(c=>W.appendChild(c));side.remove();side=null;curH=0;document.documentElement.classList.remove('land');W.style.height=st.style.width=st.style.height='';return;}
+  const w=document.documentElement.clientWidth||innerWidth,H=Math.round(w*r);if(side&&Math.abs(H-curH)<2)return;curH=H;
+  document.documentElement.classList.add('land');
+  if(!side){side=document.createElement('div');side.className='dzside';orig.forEach(c=>{if(c!==st)side.appendChild(c);});W.appendChild(side);}
+  const sh=H-16;W.style.height=H+'px';st.style.height=sh+'px';st.style.width=Math.round(sh*.75)+'px';side.style.height=sh+'px';};
+ window.addEventListener('message',e=>{const d=e.data;if(!d)return;if(d.dzStop){try{if(playing)pause();}catch(_){}}if('dzFit' in d)fit(+d.dzFit||0);});})();
 '''
     for k,val in [('ART',art),('SCENE',sc),('PLAYER',pl)]: h=h.replace(f'/*{k}*/',val)
     dur=sum(x['d'] for x in json.loads(aud)['beats'].values())

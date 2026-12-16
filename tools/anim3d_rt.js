@@ -42,8 +42,13 @@ class Player{
     this.q(".an3-prog").addEventListener("click",e=>{ e.stopPropagation(); const r=e.currentTarget.getBoundingClientRect(); this.seek(cl((e.clientX-r.left)/r.width,0,1)*S.dur); });
     el.querySelectorAll(".an3-chips span").forEach(c=>c.addEventListener("click",e=>{ e.stopPropagation(); this.seek(S.chapters[+c.dataset.i][0]+0.01); if(!this.play) this.toggle(); }));
     this.ro=new ResizeObserver(()=>{ this.size(); this.draw(); }); this.ro.observe(st);
-    this.size(); this.draw(); this.ui();
+    this.fitLand(); this.size(); this.draw(); this.ui();
   }
+  /* 横向き：動画（4:3）と下の章の列が画面の高さに入る幅にする。拡大（zoom）のぶんを割って px で決める
+     （CSS の vh は、拡大した箱の中で Safari と Chrome の効き方が違うので使わない）（2026-12-16） */
+  fitLand(){ const el=this.el; if(!matchMedia("(orientation:landscape)").matches){ el.style.maxWidth=""; return; }
+    let z=1; for(let e=el;e&&e!==document.documentElement;e=e.parentElement){ const v=parseFloat(getComputedStyle(e).zoom); if(v&&v!==1) z*=v; }
+    el.style.maxWidth=Math.max(300,Math.round((innerHeight/z-150)*4/3))+"px"; }
   prep(){ const S=this.S; this.byId={};
     for(const o of S.objs){ if(o.id) this.byId[o.id]=o;
       if(o.relpath&&o.pl&&this.byId[o.pl]){ const pa=this.byId[o.pl].at; o.path=o.relpath.map(q=>[pa[0]+q[0],pa[1]+q[1]]); }
@@ -57,7 +62,7 @@ class Player{
     this.W=w; this.H=h; this.cv.width=Math.round(w*dpr); this.cv.height=Math.round(h*dpr); this.cv.style.width=w+"px"; this.cv.style.height=h+"px"; this.g.setTransform(dpr,0,0,dpr,0,0); }
   toggle(){ this.play=!this.play; if(this.play){ if(this.t>=this.S.dur-0.05) this.t=0; this.last=performance.now(); this.loop(); } else cancelAnimationFrame(this.raf); this.ui();
     /* 横向き：再生したら、動画が画面に全部入る位置まで動かす（2026-12-16 ユーザー「横画面だとまともに見れない」） */
-    if(this.play&&matchMedia("(orientation:landscape)").matches){ const st=this.q(".an3-stage"); if(st){ const r=st.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) st.scrollIntoView({block:"center",behavior:"smooth"}); } } }
+    if(this.play&&matchMedia("(orientation:landscape)").matches){ const r=this.el.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) this.el.scrollIntoView({block:"center",behavior:"smooth"}); } }
   seek(t){ this.t=cl(t,0,this.S.dur); this.last=performance.now(); this.draw(); }
   loop(){ this.raf=requestAnimationFrame(now=>{ if(!this.play) return; this.t+=Math.min(0.1,(now-this.last)/1000); this.last=now;
     if(this.t>=this.S.dur){ this.t=this.S.dur; this.play=false; this.draw(); this.ui(); return; } this.draw(); this.loop(); }); }
@@ -349,6 +354,7 @@ function render(){ const box=document.getElementById("an3Video"); if(!box) retur
     return; }
   box.innerHTML=`<div class="an3-head"><b>${S.title}</b><small>このまとまりを約${Math.round(S.dur/60)}分で。政治も文化も、流れで。画面をタップで再生・一時停止、下の章で飛べる。位置・人数・形はおおよそ</small></div><div class="an3"></div>`;
   A3.list.push(new Player(box.querySelector(".an3"),S,D)); A3.pid=pid; }
+window.addEventListener("resize",()=>A3.list.forEach(p=>p.fitLand()));
 window.an3Sec=function(){ render(); };
 window.an3Mount=function(){ render(); };
 // 最初の表示がこの読みこみより先に終わっていることがある（iPhone）。読みこんだら一度、自分でも描く
