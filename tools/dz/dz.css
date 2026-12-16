@@ -10,3 +10,9 @@
 .dz-head{margin:4px 0 8px}.dz-head b{display:block;font-family:var(--mincho);color:var(--gold-bright);font-size:16px}.dz-head small{color:var(--ash);font-size:12px}
 .dz-ref{font-size:11px;color:var(--ash);margin:10px 2px -8px}
 .dz-gos{display:flex;flex-direction:column;gap:6px}.dz-go{text-align:left;background:var(--card);border:1px solid var(--line);color:var(--ivory);border-radius:10px;padding:9px 12px;font-family:inherit;font-size:13px}
+/* 横向きでアプリは .wrap を拡大（zoom）している。Safari（WebKit）は zoom の中の iframe の中身を二重に拡大して、右と下が切れる（2026-12-16 WebKitGTK で確かめた）。動く図の箱だけ拡大を打ち消して等倍にし、字の大きさは枠の中で合わせる */
+@media (orientation:landscape) and (min-width:960px){.dz-box.dz-open{zoom:.8}.dz-close{font-size:15px;padding:7px 16px}}
+@media (orientation:landscape) and (min-width:1150px){.dz-box.dz-open{zoom:.740741}}
+@media (orientation:landscape) and (min-width:1300px){.dz-box.dz-open{zoom:.714286}}
+@media (orientation:landscape) and (min-width:1700px){.dz-box.dz-open{zoom:.645161}}
+@media (orientation:landscape) and (min-width:2300px){.dz-box.dz-open{zoom:.526316}}

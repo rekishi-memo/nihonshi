@@ -6,21 +6,27 @@ function doc(v){ if(!docCache[v.id]) docCache[v.id]=pako.inflate(Uint8Array.from
 const fmt=s=>Math.floor(s/60)+"分"+(s%60?String(s%60).padStart(2,"0")+"秒":"");
 let frames=[];
 // 横向き（iPad・パソコン・スマホの横）：授業の中のまま、枠を画面の高さに収まる大きさにする（中は動画が左、題・操作・台本・確かめが右）。
-// アプリの拡大率は CSS の --z から読む（前は zoom を読んでいたが、iPad の Safari で枠が大きすぎてはみ出した。2026-12-16 ユーザーの画面写真）。
-// 枠の中は、自分の innerWidth・innerHeight で大きさを決める（tools/dz/patch_dz.py）。
+// 動く図の箱（.dz-box）は、アプリの拡大（.wrap の zoom）を CSS で打ち消して等倍にしてある（tools/dz/dz.css。Safari は拡大の中の iframe を二重に拡大して切れる）。
+// だから枠の高さは画面の高さそのままで決める。枠の中は、自分の innerWidth・innerHeight で並べる（tools/dz/patch_dz.py）。
 const land=()=>matchMedia("(orientation:landscape)").matches;
-function zOf(f){ const w=f.closest(".wrap"); return (w&&parseFloat(getComputedStyle(w).getPropertyValue("--z")))||1; }
-function fit(f){ if(!land()) return false; f.style.height=Math.max(260,Math.round(window.innerHeight/zOf(f)-56))+"px"; return true; }
+function fit(f){ const box=f._box;
+  if(!land()){ if(box){ box.style.width=box.style.marginLeft=""; } return false; }
+  f.style.height=Math.max(260,Math.round(window.innerHeight-64))+"px";
+  // 幅は画面から直接決めて、授業の列からはみ出して画面の真ん中に置く（Safari は拡大の中の vw を二重に割り、列が狭くなるため）
+  if(box){ const W=Math.round(Math.min(window.innerWidth-32,(window.innerHeight-64)*2.1));
+    box.style.width=W+"px"; const cur=parseFloat(box.style.marginLeft)||0, r=box.getBoundingClientRect();
+    box.style.marginLeft=Math.round(cur+(window.innerWidth-W)/2-r.left)+"px"; }
+  return true; }
 window.addEventListener("resize",()=>frames.forEach(f=>{ if(document.body.contains(f)&&!fit(f)) f.style.height=f._h?f._h+"px":""; }));
 function stopAll(except){ frames.forEach(f=>{ if(f!==except){ try{ f.contentWindow.postMessage({dzStop:1},"*"); }catch(e){} } }); }
 function open(box,v){
-  box.innerHTML="";
+  box.innerHTML=""; box.classList.add("dz-open");
   const close=document.createElement("button"); close.className="dz-close"; close.textContent="× 閉じる";
   const f=document.createElement("iframe"); f.className="dz-frame"; f.title=v.title; f.setAttribute("allow","autoplay");
   f._v=v; f._box=box;
   f.srcdoc=doc(v); box.appendChild(close); box.appendChild(f); frames.push(f);
   if(fit(f)) setTimeout(()=>box.scrollIntoView({block:"center",behavior:"smooth"}),80);
-  close.addEventListener("click",()=>{ frames=frames.filter(x=>x!==f); box.innerHTML=""; box.appendChild(card(v,box)); });
+  close.addEventListener("click",()=>{ frames=frames.filter(x=>x!==f); box.classList.remove("dz-open"); box.style.width=box.style.marginLeft=""; box.innerHTML=""; box.appendChild(card(v,box)); });
 }
 function card(v,box){
   const b=document.createElement("button"); b.className="dz-card";
