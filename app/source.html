@@ -774,6 +774,43 @@
   .jm .mapwrap svg{max-height:max(270px,calc(52vh / var(--z,1)));}
   .jm .mapwrap,.jm .jm-src{max-width:min(520px,max(calc(270px * var(--ar,9)),calc(52vh / var(--z,1) * var(--ar,9)))) !important;}
   .viz .vs .vr>span{padding-top:8px;padding-bottom:6px;line-height:1.7;}
+  /* 図を動かす（12-26） */
+  #zuSafe{position:fixed;left:0;top:0;width:0;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none;}
+  #zuDock svg text{transition:opacity .4s,transform .45s cubic-bezier(.3,1.7,.5,1);transform-box:fill-box;}
+  #zuDock.zu-dim svg text{opacity:.38;} #zuDock.zu-dim svg text.zu-hit,#zuDock.zu-dim .zu-mv text{opacity:1;}
+  #zuDock svg text.zu-hit{transform:scale(1.38);fill:#ffe9a8 !important;}
+  #zuDock .vr{transition:background .3s,opacity .4s,transform .45s cubic-bezier(.3,1.7,.5,1);transform-origin:0 50%;} #zuDock.zu-dim .vr{opacity:.4;} #zuDock.zu-dim .vr.zu-hit{opacity:1;transform:scale(1.035);background:rgba(243,210,122,.28);}
+  #zuDock .zu-ring{fill:none;stroke:#ffd978;stroke-width:2.6;transform-box:fill-box;transform-origin:center;opacity:0;animation:zuRing 1.5s ease-out infinite;} @keyframes zuRing{0%{transform:scale(.1);opacity:1;}100%{transform:scale(1);opacity:0;}}
+  .zu-mv .mv-area{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:50% 40%;transition:opacity .7s,transform 1.2s cubic-bezier(.2,.9,.3,1);filter:blur(1.5px);} .zu-mv .mv-area.on{opacity:1;transform:scale(1);} .zu-mv .mv-area.off{opacity:0;transform:scale(.55);}
+  .zu-mv .mv-go{opacity:0;transition:opacity .5s;} .zu-mv .mv-go.on{opacity:1;} .zu-mv .mv-line{fill:none;stroke-linecap:round;stroke-dasharray:1 1.2;stroke-dashoffset:1.02;} .zu-mv .on>.mv-line{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s cubic-bezier(.4,0,.3,1);}
+  .zu-mv .mv-flow{fill:none;stroke:#fff;stroke-opacity:.75;stroke-linecap:round;stroke-dasharray:1 16;opacity:0;} .zu-mv .on>.mv-flow{opacity:1;transition:opacity .4s 1.2s;animation:zuFlow .7s linear infinite;} @keyframes zuFlow{to{stroke-dashoffset:-17;}}
+  .zu-mv .mv-head{opacity:0;} .zu-mv .on>.mv-head{opacity:1;transition:opacity .2s 1.1s;}
+  #zuDock .zu-mv text{font-family:var(--gothic);font-weight:700;} #zuDock .zu-mv .mv-lab{font-size:14px;paint-order:stroke;stroke:#0F1626;stroke-width:3px;opacity:0;transform:scale(.3);transform-origin:center;} #zuDock .zu-mv .mv-lab.on{opacity:1;transform:scale(1);} #zuDock .zu-mv .mv-lab.off{opacity:0;transform:translateY(-14px) scale(1.4);transition-duration:.9s;}
+  .zu-mv .mv-say{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .2s,transform .5s cubic-bezier(.3,1.9,.5,1);} .zu-mv .mv-say.on{opacity:1;transform:scale(1);animation:zuBob .9s ease-in-out .5s infinite alternate;} .zu-mv .mv-say rect{fill:#fff4d2;stroke:#0F1626;stroke-width:1.5;} #zuDock .zu-mv .mv-say text{fill:#1b1408;font-size:14px;} @keyframes zuBob{from{transform:translateY(0);}to{transform:translateY(-4px);}}
+  .zu-mv .mv-boom{opacity:0;} .zu-mv .mv-boom.on{opacity:1;} .zu-mv .mv-boom path{fill:#ffd34d;stroke:#e0442b;stroke-width:2.5;stroke-linejoin:round;} .zu-mv .mv-boom.on>g{animation:zuBoom .55s ease-out infinite alternate;} @keyframes zuBoom{from{transform:scale(.55) rotate(-9deg);}to{transform:scale(1.1) rotate(9deg);}}
+  .zu-mv .mv-dots circle{transform:scale(0);transform-box:fill-box;transform-origin:center;stroke:#0F1626;stroke-width:1;transition:transform .5s cubic-bezier(.3,1.9,.5,1);} .zu-mv .mv-dots.on circle{transform:scale(1);}
+  .zu-mv .mv-stone{opacity:0;} .zu-mv .mv-stone.on{opacity:1;} .zu-mv .mv-stone>g{transform:translateY(20px) scaleY(0);transition:transform 1s cubic-bezier(.3,1.4,.5,1);} .zu-mv .mv-stone.on>g{transform:none;} .zu-mv .mv-stone path{fill:#8d8f96;stroke:#e9e2cf;stroke-width:1.2;} .zu-mv .mv-stone .ji{stroke:#2c2e35;stroke-width:1.6;stroke-dasharray:2.4 1.8;}
+  .zu-mv .mv-nana{opacity:0;transition:opacity .4s;} .zu-mv .mv-nana.on{opacity:1;} .zu-mv .mv-nana .bg{fill:#0c1322;fill-opacity:.93;stroke:#a88e4e;stroke-width:1;} .zu-mv .mv-nana .ha{fill:#cfa04a;stroke:#fff0c4;stroke-width:1.4;stroke-linejoin:round;} .zu-mv .mv-nana .saki{fill:#ff8a4d;} #zuDock .zu-mv .mv-nana text{font-size:19px;fill:#ffe9a8;} #zuDock .zu-mv .mv-nana text.big{font-size:32px;fill:#ffb27a;}
+  .zu-mv .mv-nana>g{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .25s,transform .5s cubic-bezier(.3,1.8,.5,1);} .zu-mv .mv-nana.on>g{opacity:1;transform:none;}
+  .zu-mv .mv-ride{opacity:0;transition:opacity .4s;} .zu-mv .mv-ride.on{opacity:1;} .zu-mv .mv-road{fill:none;stroke:#fff;stroke-opacity:.28;stroke-width:2;stroke-dasharray:4 5;} .zu-mv .sw{fill:#ffe08a;stroke:#3a2a10;stroke-width:.6;stroke-linejoin:round;} .zu-mv .ir{fill:#cfd6e4;stroke:#0F1626;stroke-width:1.2;} .zu-mv .hs{fill:#ff8a66;stroke:#0F1626;stroke-width:1;} .zu-mv .wk{fill:#8fbcff;stroke:#0F1626;stroke-width:1;}
+  #zuDock.zu-still *{animation-play-state:paused !important;}
+  @media (prefers-reduced-motion:reduce){ #zuDock *{animation:none !important;transition:none !important;} }
+  #zuDock .mv-note{font-size:10px;font-weight:400;color:var(--ash);margin-left:8px;white-space:nowrap;}
+  #zuDock .zu-nar .vs .vh,#zuDock .zu-nar .vs .vr{grid-template-columns:minmax(0,29%) minmax(0,1fr) !important;} #zuDock .zu-nar .vs .vh>span:first-child{font-size:12px;white-space:nowrap;padding-left:2px;padding-right:2px;} #zuDock .zu-nar .vs .vr>span{padding:8px 9px 3px;} #zuDock .zu-nar .vs .vr>span:first-child{text-align:center;font-size:17px;padding-top:10px;line-height:1.4;}
+  /* 右に出す表を、縦に積む */
+  #zuDock :is(.zu-ta,.zu-tb,.zu-tc) .vs .vr>span,#zuDock :is(.zu-ta,.zu-tb,.zu-tc) .vs .vh>span{font-size:var(--tf) !important;line-height:1.62 !important;text-align:left;padding:.42em .7em .18em !important;}
+  #zuDock :is(.zu-ta,.zu-tb,.zu-tc) .vs .vh>span{font-size:calc(var(--tf)*.85) !important;}
+  #zuDock .zu-tc .vs .vr>span{padding-top:calc(.42em + var(--tg)) !important;padding-bottom:calc(.18em + var(--tg)) !important;}
+  #zuDock .zu-ta .vs .vh,#zuDock .zu-ta .vs .vr{grid-template-columns:minmax(0,27%) minmax(0,1fr) !important;} #zuDock .zu-tb .vs .vr{grid-template-columns:minmax(0,1fr) !important;}
+  #zuDock .zu-ta.t3 .vs .vh,#zuDock .zu-tb .vs .vh{display:none !important;}
+  #zuDock :is(.zu-ta,.zu-tb) .vs .vr{border-top:1px solid var(--line);padding:var(--tg) 0;} #zuDock :is(.zu-ta,.zu-tb) .vs .vr>span{border:0 !important;}
+  #zuDock :is(.zu-ta,.zu-tb) .vs .vr>span:first-child{font-size:calc(var(--tf)*1.14) !important;color:var(--gold-bright);} #zuDock .zu-ta .vs .vr>span:first-child{grid-row:1 / span 6;align-self:center;} #zuDock .zu-ta .vs .vr>span:nth-child(n+2){grid-column:2;border-left:1px solid var(--line-soft) !important;}
+  #zuDock .zu-ta.zu-nar .vs .vh,#zuDock .zu-ta.zu-nar .vs .vr{grid-template-columns:minmax(0,22%) minmax(0,1fr) !important;} #zuDock .zu-ta.zu-nar .vs .vr>span:first-child{text-align:center;font-size:calc(var(--tf)*1.4) !important;}
+  #zuDock .zu-tb .vs .vr>span:nth-child(n+2){padding-left:1.5em !important;} #zuDock :is(.zu-ta,.zu-tb) .vs .vr>span:nth-child(n+3){padding-top:.05em !important;}
+  #zuDock :is(.zu-ta,.zu-tb) .vs .vr>span[data-h]::before{content:attr(data-h);display:inline-block;font-family:var(--gothic);font-weight:700;font-size:.74em;line-height:1.35;letter-spacing:0;padding:.05em .5em;margin-right:.55em;border-radius:5px;background:rgba(127,166,224,.2);color:#a9c6f2;vertical-align:.1em;} #zuDock :is(.zu-ta,.zu-tb) .vs .vr>span:nth-child(3)[data-h]::before{background:rgba(91,201,164,.18);color:#86dcbd;}
+  #zuDock .zu-ta .vs .vr>span:first-child[data-h]::before{display:table;background:none;color:var(--ash);padding:0;margin:0 0 .75em;font-size:.62em;}
+  #zuDock .zu-tb .vs .vr>span:first-child[data-h]::before{display:none;}
+  #zuDock .zu-ta.zu-nar .vs .vh>span:first-child{font-size:11px !important;padding-left:4px !important;padding-right:0 !important;}
 /*ZU-END*/
 /*DZCSS-BEGIN*/
 .dz-box{margin:14px 0 18px}
@@ -95714,8 +95751,8 @@ function ttsCollect(all){ _ttsAlt=0; const p=cur(), l=p.lessons[lIdx], d=ttsDict
 /* ---- 図を見ながら聞く：読み上げが図の話をしている間、その図を画面に固定する（縦＝上、横＝右）。読む段落は、図とかぶらない所へ出す ---- */
 const ZU={box:null,fig:null,plan:null,key:"",off:"",units:[],hit:"",it:-1};
 const ZU_FIG="viz";
-/* 自動で決めた段落のわりあてを、手で直す所。セット:[[図の見出しにある言葉, 前の段落の数, 後ろの段落の数],…] */
-const ZU_FIX={kodai:[["時代の名前と、分ける物さし",1,2],["青銅器・環濠集落・金印",0,3],["おもな姓",1,0],["大王が馬具をほしいとき",1,0]],
+/* 自動で決めた段落のわりあてを、手で直す所。セット:[[図の見出しにある言葉, 前の段落の数, 後ろの段落の数, （あれば）前の段落でこの言葉まで来たら前の図からこの図へかえる],…] */
+const ZU_FIX={kodai:[["時代の名前と、分ける物さし",1,2],["青銅器・環濠集落・金印",0,3],["おもな姓",1,0],["大王が馬具をほしいとき",1,0],["4〜5世紀の朝鮮半島と倭",1,5],["倭の五王",0,1,"5世紀のはじめから"]],
  kodai3:[["東北の城柵",1,1],["天皇の位は、どの血すじ",1,0]],kodai4:[["三代格式",1,1]],kodai5:[["北家のまわりで消えた人",5,0],["一木造と寄木造",2,0]],
  chusei:[["摂関政治と院政をくらべる",4,0]],chusei2:[["平氏は、西へ",1,0],["公武二元支配",1,1]],chusei3:[["モンゴル襲来",3,0],["二度の襲来",0,1],["新しい仏教を開いた人",3,0],["六つの新しい仏教",0,1],["大仏様と禅宗様",1,0],["鎌倉時代の建築と彫刻",0,1]],
  chusei4:[["金閣は、階ごと",1,1],["だれの側から書いた",1,0],["三浦と対馬",1,0]],chusei5:[["国一揆と一向一揆",1,1],["どの宗派が、だれに",1,3]],chusei6:[["おもな戦国大名",1,0]],
@@ -95735,6 +95772,7 @@ function zuPlan(){ const k=activeId+":"+lIdx, ch=[...document.getElementById("lB
   /* 図が2つ続いて、片方に段落が無い時：同じ段落の前半と後半で切りかえる */
   ch.forEach((f,i)=>{ if(!f.classList.contains(ZU_FIG)||[...m.values()].some(o=>o.f===f)) return; let j=i-1; while(j>=0&&!T.has(ch[j])) j--; let e=ch[j], o=m.get(e); if(!o||o.f2){ j=i+1; while(j<ch.length&&!T.has(ch[j])) j++; e=ch[j]; o=m.get(e); }
     if(!e) return; if(!o) m.set(e,{f,v:0}); else if(!o.f2){ if(ch.indexOf(o.f)<i) o.f2=f; else { o.f2=o.f; o.f=f; } } });
+  ch.forEach((f,i)=>{ if(!f.classList.contains(ZU_FIG)) return; const cp=zuText(f.querySelector(".viz-cap")||f), fx=(ZU_FIX[activeId]||[]).find(x=>x[3]&&cp.includes(x[0])); if(!fx) return; let j=i-1; while(j>=0&&!T.has(ch[j])) j--; const o=m.get(ch[j]), t=T.get(ch[j])||"", q=t.indexOf(fx[3]); if(o&&o.f!==f&&q>0){ o.f2=f; o.sw=q/t.length; } });
   m.root=ch[0]; ZU.key=k; ZU.plan=m; return m; }
 /* 図の写し。中の id は重ならない名前に変える */
 function zuCopy(f){ const d=document.createElement("div"); d.innerHTML=f.outerHTML.replace(/\bid=(['"])([^'"]+)\1/g,"id=$1zu-$2$1").replace(/url\((['"]?)#/g,"url($1#zu-").replace(/href=(['"])#/g,"href=$1#zu-"); const c=d.firstElementChild; c.classList.remove("zu-away","hl-jump"); return c; }
@@ -95745,28 +95783,41 @@ function zuBox(){ if(ZU.box) return ZU.box; const b=document.createElement("div"
 /* 図の大きさ：縦画面は高さ4割（縦長の図は半分）まで、横画面は右側の高さいっぱいまで。地図は、地点のある範囲へ寄せる */
 function zuCrop(s){ const v=s.viewBox.baseVal; if(!v||!v.width||s.dataset.crop) return; s.dataset.crop=1; let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; s.querySelectorAll("text,circle").forEach(e=>{ try{ const b=e.getBBox(); if(!b.width) return; x0=Math.min(x0,b.x); y0=Math.min(y0,b.y); x1=Math.max(x1,b.x+b.width); y1=Math.max(y1,b.y+b.height); }catch(_){} });
   if(x1<x0) return; const p=16; x0=Math.max(v.x,x0-p); y0=Math.max(v.y,y0-p); x1=Math.min(v.x+v.width,x1+p); y1=Math.min(v.y+v.height,y1+p); if(y1-y0<v.height*.88||x1-x0<v.width*.8) s.setAttribute("viewBox",[x0,y0,x1-x0,y1-y0].join(" ")); }
-function zuFit(){ const b=ZU.box; if(!b||b.hidden) return; const land=zuLand(), LB=document.getElementById("lBody"), A=document.getElementById("lessonArticle").getBoundingClientRect(), vh=innerHeight, z=parseFloat(getComputedStyle(document.querySelector(".wrap")).zoom)||1;
-  const I=b.querySelector(".zu-in"), jm=I.querySelector(".jm"), s=I.querySelector("svg"); I.style.zoom=land?Math.max(1,z*.92):1; if(s&&jm) zuCrop(s);
-  const tall=s&&s.viewBox.baseVal.height>s.viewBox.baseVal.width*.95, H=land?vh-20:Math.round(vh*(tall?.47:.42));
-  if(land){ const L=LB.getBoundingClientRect(), w=Math.min(innerWidth*.45,760); b.style.cssText=`right:calc(${innerWidth-Math.min(innerWidth-10,Math.max(A.right-6,L.left+L.width*.53+w))}px + env(safe-area-inset-right));top:10px;width:${w}px;max-height:${H}px`; LB.style.paddingRight=Math.max(0,(L.right-b.getBoundingClientRect().left+14)/z)+"px"; }
-  else { LB.style.paddingRight=""; b.style.cssText=`left:${A.left}px;top:0;padding-top:env(safe-area-inset-top);width:${A.width}px;max-height:${H}px`; }
-  if(s){ const zz=parseFloat(I.style.zoom)||1, mw=I.querySelector(".mapwrap"); if(mw) mw.style.maxWidth="none"; s.style.maxHeight="10px"; const rest=(I.scrollHeight-10)*zz; s.style.maxHeight=Math.max(150,(H-rest-6)/zz)+"px"; } }
-function zuTop(){ return ZU.box&&!ZU.box.hidden&&!zuLand()?Math.round(ZU.box.getBoundingClientRect().bottom):0; }
+/* 右に出す表：細長い場所に合わせて、縦に積む。形は A＝名前が左・中身を右に積む、B＝名前も上に積む、C＝もとの表。いちばん字を大きくできる形にして、余った高さは行の間へ */
+function zuTate(I,H){ const c=I.querySelector(".vtab"); if(!c) return; const V=c.querySelector(".vs"), R=[...c.querySelectorAll(".vr")], K=["zu-ta","zu-tb","zu-tc"]; c.classList.remove(...K); V.style.removeProperty("--tf"); V.style.setProperty("--tg","0px"); if(!zuLand()||!R.length) return;
+  const h=[...c.querySelectorAll(".vh>span")].map(x=>zuText(x).trim()), n=h.length, zz=parseFloat(I.style.zoom)||1, cp=zuText(c.querySelector(".viz-cap")||c), len=Math.max(...R.map(x=>zuText(x.firstElementChild).trim().length));
+  R.forEach((x,i)=>[...x.children].forEach((y,j)=>{ if(j?n>2:!i&&n>2) y.dataset.h=h[j]; }));
+  const fit=k=>{ c.classList.remove(...K); c.classList.add(k); let a=11,b=17; const ok=f=>{ V.style.setProperty("--tf",f+"px"); return I.scrollHeight*zz<=H; }; if(!ok(a)) return 0; while(b-a>.25){ const m=(a+b)/2; if(ok(m)) a=m; else b=m; } return a; };
+  const o=(n>2&&/くらべ|ちがい|回ある/.test(cp)?["zu-tc","zu-ta","zu-tb"]:len>8?["zu-tb","zu-ta","zu-tc"]:["zu-ta","zu-tb","zu-tc"]).map((k,i)=>[k,fit(k),i]), best=o.slice().sort((p,q)=>(Math.min(q[1],15)-Math.min(p[1],15))||p[2]-q[2])[0], f=best[1]||12.5;
+  c.classList.remove(...K); V.style.setProperty("--tf",f.toFixed(2)+"px"); c.classList.add(best[1]?best[0]:K.map(k=>{ c.classList.add(k); const y=I.scrollHeight; c.classList.remove(k); return [y,k]; }).sort((p,q)=>p[0]-q[0])[0][1]); V.style.setProperty("--tg","0px"); I.style.height="0px"; const rest=(H/zz-I.scrollHeight)/R.length/2; I.style.height=""; V.style.setProperty("--tg",Math.max(0,Math.min(13,rest-1)).toFixed(1)+"px"); }
+function zuFit(){ const b=ZU.box; if(!b||b.hidden) return; const land=zuLand(), st=zuSafe(), LB=document.getElementById("lBody"), A=document.getElementById("lessonArticle").getBoundingClientRect(), vh=innerHeight, z=parseFloat(getComputedStyle(document.querySelector(".wrap")).zoom)||1;
+  const I=b.querySelector(".zu-in"), jm=I.querySelector(".jm"), s=I.querySelector("svg"); I.style.zoom=land?Math.max(1,z*.92):1; if(s&&jm&&!ZU.sc) zuCrop(s);
+  const tall=s&&s.viewBox.baseVal.height>s.viewBox.baseVal.width*.95, H=land?vh-20-st:Math.round(vh*(tall?.47:.42))+st;
+  if(land){ const L=LB.getBoundingClientRect(), w=Math.min(innerWidth*.45,760); b.style.cssText=`right:calc(${innerWidth-Math.min(innerWidth-10,Math.max(A.right-6,L.left+L.width*.53+w))}px + env(safe-area-inset-right));top:${10+st}px;width:${w}px;max-height:${H}px`; LB.style.paddingRight=Math.max(0,(L.right-b.getBoundingClientRect().left+14)/z)+"px"; }
+  else { LB.style.paddingRight=""; b.style.cssText=`left:${A.left}px;top:0;padding-top:${st}px;width:${A.width}px;max-height:${H}px`; }
+  b.querySelector(".zu-x").style.top=(land?6:st+6)+"px";
+  zuTate(I,H-4);
+  if(s){ const zz=parseFloat(I.style.zoom)||1, mw=I.querySelector(".mapwrap"); if(mw) mw.style.maxWidth="none"; s.style.maxHeight="10px"; const rest=(I.scrollHeight-10)*zz; s.style.maxHeight=Math.max(150,(H-rest-6-(land?0:st))/zz)+"px"; } }
+function zuSafe(){ let p=document.getElementById("zuSafe"); if(!p){ p=document.createElement("i"); p.id="zuSafe"; document.body.appendChild(p); } const h=p.offsetHeight; return h?h+(zuLand()?26:8):0; }
+function zuTop(){ return ZU.box&&!ZU.box.hidden&&!zuLand()?Math.round(ZU.box.getBoundingClientRect().bottom):zuSafe(); }
 /* 図の部品（表＝行、図と地図＝中の文字）。いま読んでいる文に出た所を光らせる */
 function zuUnits(c){ const tb=c.classList.contains("vtab"), u=tb?[...c.querySelectorAll(".vr")]:[...c.querySelectorAll("svg text, .jm-leg li")];
   const a=u.map(e=>{ const w={}, put=(t,v)=>zuWords(t).forEach(x=>{ w[x]=Math.max(w[x]||0,v); /* 藤原不比等 → 不比等 */ if(/^[一-鿿々]{3,5}$/.test(x)&&!/(天皇|上皇|法皇|将軍|時代|文化|幕府|貿易|制度|政治)$/.test(x)) [2,3].forEach(q=>{ if(x.length-q>=1&&x.length-q<=2) w[x.slice(-q)]=Math.max(w[x.slice(-q)]||0,1); }); }); if(tb) [...e.children].forEach((x,i)=>{ const t=zuText(x); if(!i){ put(t.replace(/（[^）]*）/g,""),2); } else zuWords(t).forEach(y=>{ w[y]=Math.max(w[y]||0,/年$/.test(y)||y.length>=4?1.2:.5); }); }); else put(zuText(e),2); return {e,w}; }), n={};
   a.forEach(x=>Object.keys(x.w).forEach(w=>n[w]=(n[w]||0)+1)); a.forEach(x=>Object.keys(x.w).forEach(w=>{ if(n[w]>(tb?1:2)) delete x.w[w]; })); return a.filter(x=>Object.keys(x.w).length); }
-function zuHit(f){ if(!ZU.fig) return; const it=tts.items[tts.k]; if(!it) return; const pl=zuPlan().get(it.el); if(pl&&pl.f2&&(ZU.fig===pl.f2)!==(f>=.5)){ zuAt(it.el,f>=.5); zuScroll(it.el); } if(!ZU.units.length) return;
+function zuHit(f){ if(!ZU.fig) return; const it=tts.items[tts.k]; if(!it) return; const pl=zuPlan().get(it.el); if(pl&&pl.f2&&(ZU.fig===pl.f2)!==(f>=(pl.sw||.5))){ zuAt(it.el,f>=(pl.sw||.5)); zuScroll(it.el); } zuMoveAt(f); if(!ZU.units.length&&!ZU.box.querySelector(".zu-nar")) return;
   if(ZU.it!==tts.k){ ZU.it=tts.k; const t=zuText(it.el); ZU.ss=t.match(/[^。！？]*[。！？]+[」』）]*|[^。！？]+$/g)||[t]; ZU.len=t.length; }
-  let p=f*ZU.len, i=0; while(i<ZU.ss.length-1&&p>=ZU.ss[i].length) p-=ZU.ss[i++].length; const k=tts.k+":"+i; if(ZU.hit===k) return; ZU.hit=k;
-  const sc=ZU.units.map(x=>Object.keys(x.w).reduce((a,w)=>a+(ZU.ss[i].includes(w)?x.w[w]:0),0)), mx=Math.max(...sc), h=ZU.units.filter((x,q)=>sc[q]>=1&&sc[q]>=mx*.6); if(!h.length) return;
-  ZU.units.forEach(x=>x.e.classList.toggle("zu-hit",h.includes(x)));
-  const I=ZU.box.querySelector(".zu-in"), a=h[0].e.getBoundingClientRect(), r=I.getBoundingClientRect(); if(I.scrollHeight>I.clientHeight+4&&(a.top<r.top+30||a.bottom>r.bottom-6)) I.scrollTo({top:I.scrollTop+(a.top-r.top-r.height*.3)/(parseFloat(I.style.zoom)||1),behavior:"smooth"}); }
+  let p=f*ZU.len, i=0; while(i<ZU.ss.length-1&&p>=ZU.ss[i].length) p-=ZU.ss[i++].length; const k=tts.k+":"+i; ZU.si=i;
+  if(zuOne(p)) return; if(ZU.hit===k) return; ZU.hit=k;
+  const sc=ZU.units.map(x=>Object.keys(x.w).reduce((a,w)=>a+(ZU.ss[i].includes(w)?x.w[w]:0),0)), mx=Math.max(...sc), h=ZU.units.filter((x,q)=>sc[q]>=1&&sc[q]>=mx*.6); zuPop(h); if(!h.length) return;
+  zuShow(h[0].e); }
+function zuShow(e){ const I=ZU.box.querySelector(".zu-in"), a=e.getBoundingClientRect(), r=I.getBoundingClientRect(); if(I.scrollHeight>I.clientHeight+4&&(a.top<r.top+30||a.bottom>r.bottom-6)) I.scrollTo({top:I.scrollTop+(a.top-r.top-r.height*.3)/(parseFloat(I.style.zoom)||1),behavior:"smooth"}); }
+function zuOne(p){ const R=[...ZU.box.querySelectorAll(".zu-nar .vr")]; if(!R.length) return false; const t=ZU.ss[ZU.si], q=R.map(e=>{ const n=zuText(e.firstElementChild).trim(), m=n.length===1&&t.match(new RegExp("(^|[・、のは])"+n+"(?=[・は（、のが])")); return m?m.index:-1; }); if(!q.some(x=>x>=0)) return false;
+  const h=R.filter((e,i)=>q[i]>=0&&q[i]<=p+1), k="1:"+tts.k+":"+ZU.si+":"+h.length; if(ZU.hit!==k){ ZU.hit=k; ZU.box.classList.toggle("zu-dim",h.length>0); R.forEach(e=>e.classList.toggle("zu-hit",h.includes(e))); if(h.length) zuShow(h[h.length-1]); } return true; }
 /* 段落が変わるたびに呼ぶ：図を出す・かえる・しまう */
 function zuAt(el,half){ let f=null; if(el&&tts.st!=="idle"&&ZU.off!==activeId+":"+lIdx){ const o=zuPlan().get(el); f=o?(half&&o.f2||o.f):null; }
-  if(f===ZU.fig) return; if(ZU.fig) ZU.fig.classList.remove("zu-away"); ZU.fig=f; ZU.hit=""; ZU.it=-1; ZU.units=[];
+  if(f===ZU.fig) return; if(ZU.fig) ZU.fig.classList.remove("zu-away"); ZU.fig=f; ZU.hit=""; ZU.it=-1; ZU.units=[]; ZU.mv=null; ZU.cam=null;
   const b=zuBox(), B=document.body; if(!f){ b.hidden=true; B.classList.remove("zu-on"); document.getElementById("lBody").style.paddingRight=""; return; }
-  const c=zuCopy(f); const I=b.querySelector(".zu-in"); I.innerHTML=""; I.appendChild(c); I.scrollTop=0; b.hidden=false; B.classList.add("zu-on"); f.classList.add("zu-away"); ZU.units=zuUnits(c); zuFit(); }
+  const c=zuCopy(f); const I=b.querySelector(".zu-in"); I.innerHTML=""; I.appendChild(c); I.scrollTop=0; b.hidden=false; B.classList.add("zu-on"); f.classList.add("zu-away"); ZU.units=zuUnits(c); const cp=zuText(f.querySelector(".viz-cap")||f); ZU.sc=(ZU_MOVE[activeId]||[]).find(x=>cp.includes(x[0])); const r1=[...c.querySelectorAll(".vr>span:first-child")]; c.classList.toggle("zu-nar",r1.length>0&&r1.every(x=>zuText(x).trim().length<=2)); if(ZU.sc&&ZU.sc[1].some(x=>x[1]==="area")) c.querySelector(".viz-cap").insertAdjacentHTML("beforeend",'<span class="mv-note">色は、おおよその範囲</span>'); zuFit(); if(ZU.sc) zuMoveInit(c,f,ZU.sc); }
 /* 止めた時に、読んでいた所が画面で動かないように */
 function zuOff(){ ZU.off=""; if(!ZU.fig) return; const el=(tts.items[tts.k]||{}).el, y=el?el.getBoundingClientRect().top:0; zuAt(null); if(el&&el.isConnected) window.scrollBy(0,el.getBoundingClientRect().top-y); }
 /* 段落が画面より長い時は、読んでいる所に合わせて送る */
@@ -95776,6 +95827,66 @@ function zuScroll(el){ const r=el.getBoundingClientRect(), vh=window.innerHeight
   if(ZU.fig?(r.top<t+8||r.bottom>vh-16):(r.top<70||r.top>vh*0.6)) window.scrollTo(0,Math.max(0,r.top+window.scrollY-(ZU.fig?t+18:110))); }
 function ttsMark(el){ document.querySelectorAll(".tts-cur").forEach(x=>x.classList.remove("tts-cur")); if(!el) return; el.classList.add("tts-cur"); zuAt(el);
   zuScroll(el); }
+
+/* ---- 図を動かす：話に出た所へ寄る・文字が大きくなる・輪が広がる（全部の図）。ZU_MOVE に台本がある図は、話のとおりに動く ---- */
+const ZU_NS="http://www.w3.org/2000/svg";
+function zuEl(n,a,p){ const e=document.createElementNS(ZU_NS,n); for(const k in a) k==="text"?e.textContent=a[k]:e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
+/* 寄る・もどる。b＝見せたい範囲（図の中の座標）。形（たて横の比）は変えないので、小窓の大きさは動かない */
+function zuCam(b){ const s=ZU.box&&ZU.box.querySelector("svg"); if(!s) return; const c=ZU.cam||(ZU.cam={s,o:(v=>[v.x,v.y,v.width,v.height])(s.viewBox.baseVal),id:0}); if(c.s!==s) return; const o=c.o; let g=o;
+  if(b){ let w=Math.max(b[2],b[3]*o[2]/o[3],o[2]*.5); w=Math.min(w,o[2]); const h=w*o[3]/o[2]; g=[Math.min(Math.max(b[0]+b[2]/2-w/2,o[0]),o[0]+o[2]-w),Math.min(Math.max(b[1]+b[3]/2-h/2,o[1]),o[1]+o[3]-h),w,h]; }
+  const k=g.map(x=>x.toFixed(1)).join(); if(c.k===k) return; c.k=k; const f=(v=>[v.x,v.y,v.width,v.height])(s.viewBox.baseVal), t0=performance.now(), id=++c.id, D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:1000;
+  const go=t=>{ if(ZU.cam!==c||id!==c.id) return; const q=Math.min(1,(t-t0)/D), e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2; s.setAttribute("viewBox",f.map((x,i)=>x+(g[i]-x)*e).join(" ")); if(q<1) requestAnimationFrame(go); }; requestAnimationFrame(go); }
+/* いまの文に出た所を、大きく */
+function zuPop(h){ const E=new Set(h.map(x=>x.e)), b=ZU.box, s=b.querySelector("svg"); ZU.units.forEach(x=>x.e.classList.toggle("zu-hit",E.has(x.e))); b.classList.toggle("zu-dim",E.size>0); if(!s) return;
+  b.querySelectorAll(".zu-ring").forEach(x=>x.remove()); let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; const C=[...s.querySelectorAll("circle:not(.mv)")];
+  E.forEach(e=>{ if(e.tagName!=="text") return; const a=e.getAttribute("text-anchor"), q=e.getBBox(); e.style.transformOrigin=(a==="end"?"100%":a==="middle"?"50%":"0%")+" 60%"; x0=Math.min(x0,q.x); y0=Math.min(y0,q.y); x1=Math.max(x1,q.x+q.width); y1=Math.max(y1,q.y+q.height); if(!e.closest(".zu-mv")) e.parentNode.insertBefore(e,ZU.mv?ZU.mv.over:null);
+    let n=null, d=20; C.forEach(c=>{ const X=c.cx.baseVal.value, Y=c.cy.baseVal.value, r=Math.hypot(Math.max(q.x-X,0,X-q.x-q.width),Math.max(q.y-Y,0,Y-q.y-q.height)); if(r<d){ d=r; n=c; } });
+    if(n) [0,.55].forEach(z=>zuEl("circle",{cx:n.cx.baseVal.value,cy:n.cy.baseVal.value,r:26,class:"zu-ring",style:`animation-delay:${z}s`},s)); });
+  if(!ZU.mv) zuCam(x1>x0?[x0-34,y0-34,x1-x0+68,y1-y0+68]:null); }
+/* 台本：セット:[[図の見出しの言葉, [[合図の言葉, 動き, …, {u:消える合図}],…]],…]。合図は、その図の段落を上から順にさがす
+   area=国の色 / go=矢印 / lab=字 / say=吹き出し / boom=ぶつかる / ride=物が動く / cam=寄る（なし＝全体） */
+const ZU_MOVE={kodai:[["4〜5世紀の朝鮮半島と倭",[
+ ["きっかけは中国","area","-10,118 60,113 122,120 128,155 118,196 60,206 -10,206","#5c86c9",{u:"ほろぼし",d:1}],["きっかけは中国","lab",58,136,"楽浪郡","#bcd3ff",{u:"ほろぼし",d:1}],["きっかけは中国","say",60,290,"中国の力",{u:"弱まった"}],["きっかけは中国","go","M2,262 C24,236 40,216 62,196","#5c86c9",9,{u:"弱まった"}],
+ ["自分たちの国","area","-10,-10 340,-10 340,40 185,125 162,136 122,120 60,113 -10,118","#c25b45"],["自分たちの国","area","60,208 150,204 172,240 176,300 166,345 152,402 40,402 50,260","#4f9d78"],["自分たちの国","area","196,232 262,232 268,340 236,345 214,322 202,290","#b98a35"],
+ ["勢いのある","cam",20,0,235,215],["ほろぼし","go","M106,58 C98,92 90,118 91,146","#e8694c",11,{u:"南には、西"}],["ほろぼし","boom",91,158,{u:"南には、西"}],["ほろぼし","area","-10,60 60,60 182,60 188,125 162,136 176,172 128,204 60,208 -10,208","#c25b45",{w:.9}],
+ ["南には、西","cam",50,215,235,205],["小さな国が並んだ","dots","182,340 193,352 178,362 200,368 212,352 208,376 190,382 172,350","#f3d27a"],["ここが","area","170,318 204,304 216,328 238,348 236,388 178,398 164,362","#c9b45a"],
+ ["鉄の産地","cam",130,290,200,200],["鉄の産地","ride","M200,378 C226,398 262,420 300,452","iron",{u:"『日本書紀』"}],["鉄の産地","say",272,408,"鉄",{u:"『日本書紀』"}],
+ ["高句麗が南へ攻めて","cam",0,0,330,480],["高句麗が南へ攻めて","go","M96,120 C98,165 108,196 134,226","#e8694c",15,{u:"力だけでは"}],["助けて","say",92,262,"助けて！",{u:"だから倭は"}],["そこを取られ","say",262,420,"うちの鉄が！",{u:"だから倭は"}],
+ ["百済や加耶の側","go","M306,456 C262,424 226,410 200,384","#6fa8ff",12,{u:"力だけでは"}],["百済や加耶の側","go","M184,366 C166,330 156,292 148,258","#6fa8ff",12,{u:"力だけでは"}],["高句麗と戦った","boom",138,240,{u:"奈良県の石上神宮",big:1}],
+ ["七支刀は","nana",0,{u:"このころ百済の王が"}],["左右に三本","nana",1,{u:"このころ百済の王が"}],["先を入れると","nana",2,{u:"このころ百済の王が"}],
+ ["百済の王が","ride","M150,262 C176,330 226,402 296,452","sword",{u:"戦いのようす"}],["おくったもの","say",246,360,"七支刀",{u:"戦いのようす"}],
+ ["父のてがら","cam",30,0,240,150],["石にきざんだ","stone",109,43],["海をわたって","cam",0,0,330,480],["海をわたって","go","M306,456 C262,424 226,410 200,384","#6fa8ff",14,{u:"力だけでは"}],["高句麗が倭と戦った","boom",138,240,{u:"どこまで事実",big:1}],
+ ["馬に乗って","ride","M96,110 C98,165 108,196 140,238","horse",{u:"苦しい戦い"}],["馬に乗って","say",58,190,"騎馬",{u:"苦しい戦い"}],["こっちは歩き","ride","M184,366 C166,330 156,300 150,268","walk",{u:"苦しい戦い"}],["こっちは歩き","say",212,310,"歩き",{u:"苦しい戦い"}],
+ ["外交に出る","go","M300,458 C250,474 150,470 18,452","#f3d27a",12],["使いを送り","say",74,424,"宋（南朝）へ"],["肩書きを願い出た","say",222,420,"将軍の位を！",{u:"弥生時代に"}]]]]};
+function zuMoveInit(c,f,sc){ const s=c.querySelector("svg"); if(!s) return;
+  const ps=tts.items.filter(x=>{ const o=zuPlan().get(x.el); return o&&(o.f===f||o.f2===f); }).map(x=>x.el), T=ps.map(zuText), at=(w,a)=>{ for(let i=a[0];i<T.length;i++){ const j=T[i].indexOf(w,i===a[0]?a[1]:0); if(j>=0) return [i,j]; } return null; };
+  const land=[...s.querySelectorAll("path")].filter(p=>(p.getAttribute("d")||"").length>300), G=zuEl("g",{class:"zu-mv"}), first=s.querySelector(":scope>circle,:scope>text"), id="zuLand"+(++zuMoveInit.n), cl=zuEl("clipPath",{id},G); land.forEach(p=>zuEl("path",{d:p.getAttribute("d")},cl));
+  const under=zuEl("g",{"clip-path":`url(#${id})`},G); s.insertBefore(G,first); const mid=zuEl("g",{},G), over=zuEl("g",{class:"zu-mv"},s); under.style.opacity=.72;
+  let cur=[0,0]; const st=sc[1].map(x=>{ const o=typeof x[x.length-1]==="object"?x[x.length-1]:{}, a=x.filter(y=>typeof y!=="object"), p=at(a[0],cur); if(!p){ console.warn("図の台本：合図が無い",a[0]); return null; } cur=p; const q=o.u?at(o.u,p):null; if(o.u&&!q) console.warn("図の台本：消える合図が無い",o.u); const k=a[1], v=a.slice(2); let e=null;
+    if(k==="area") e=zuEl("polygon",{points:v[0],class:"mv-area"+(o.d?" mv-now":""),style:`fill:${v[1]}`},under);
+    else if(k==="go"){ e=zuEl("g",{class:"mv-go"},mid); const w=v[2], L=zuEl("path",{d:v[0],class:"mv-line",pathLength:1,style:`stroke:${v[1]};stroke-width:${w}`},e), F=zuEl("path",{d:v[0],class:"mv-flow",style:`stroke-width:${w*.36}`},e), n=L.getTotalLength(), P=L.getPointAtLength(n), Q=L.getPointAtLength(n-4), A=Math.atan2(P.y-Q.y,P.x-Q.x)*180/Math.PI, z=w*1.25; zuEl("path",{d:`M0,${-z} L${z*1.5},0 L0,${z} z`,class:"mv-head",transform:`translate(${P.x},${P.y}) rotate(${A})`,style:`fill:${v[1]}`},e); }
+    else if(k==="lab") e=zuEl("text",{x:v[0],y:v[1],"text-anchor":"middle",class:"mv-lab",style:`fill:${v[3]}`,text:v[2]},over);
+    else if(k==="say"){ e=zuEl("g",{class:"mv-say"},over); const t=v[2], w=t.length*15+18; zuEl("rect",{x:v[0]-w/2,y:v[1]-15,width:w,height:27,rx:13},e); zuEl("text",{x:v[0],y:v[1]+4.5,"text-anchor":"middle",text:t},e); }
+    else if(k==="boom"){ e=zuEl("g",{class:"mv-boom",transform:`translate(${v[0]},${v[1]}) scale(${o.big?1.7:1.1})`},over); const g=zuEl("g",{},e); zuEl("path",{d:"M0,-20 L5,-7 L18,-11 L9,1 L19,11 L5,9 L0,21 L-5,9 L-19,11 L-9,1 L-18,-11 L-5,-7 z"},g); }
+    else if(k==="dots"){ e=zuEl("g",{class:"mv-dots"},over); v[0].split(" ").forEach((q,i)=>{ const [X,Y]=q.split(","); zuEl("circle",{cx:X,cy:Y,r:4.2,class:"mv",style:`fill:${v[1]};transition-delay:${i*.12}s`},e); }); }
+    else if(k==="nana"){ e=zuEl("g",{class:"mv-nana",transform:"translate(165,0)"},over); const B=[[1,-1,330],[2,1,300],[3,-1,265],[4,1,235],[5,-1,200],[6,1,170]];
+      if(v[0]===0){ zuEl("rect",{x:-118,y:58,width:236,height:352,rx:18,class:"bg"},e); zuEl("path",{d:"M-7,362 L-7,122 L0,92 L7,122 L7,362 L4,392 L-4,392 z",class:"ha"},e); }
+      else if(v[0]===1) B.forEach(([n,q,y],i)=>{ const g=zuEl("g",{style:`transition-delay:${i*.42}s`},e); zuEl("path",{d:`M${q*6},${y} C${q*30},${y} ${q*40},${y-8} ${q*42},${y-52} C${q*28},${y-30} ${q*22},${y-20} ${q*6},${y-18} z`,class:"ha"},g); zuEl("text",{x:q*64,y:y-18,"text-anchor":"middle",text:n},g); });
+      else { const g=zuEl("g",{},e); zuEl("path",{d:"M-7,150 L-7,122 L0,92 L7,122 L7,150 z",class:"ha saki"},g); zuEl("text",{x:30,y:108,"text-anchor":"middle",text:"7",class:"big"},g); } }
+    else if(k==="stone"){ e=zuEl("g",{class:"mv-stone",transform:`translate(${v[0]},${v[1]})`},over); const g=zuEl("g",{},e); zuEl("path",{d:"M-9,0 L-11,-34 L-5,-41 L7,-39 L11,-30 L9,0 z"},g); [-5,0,5].forEach(X=>zuEl("path",{d:`M${X},-33 V-7`,class:"ji"},g)); }
+    else if(k==="ride"){ e=zuEl("g",{class:"mv-ride"},over); const L=zuEl("path",{d:v[0],class:"mv-road"},e), n=L.getTotalLength(), m=v[1]==="sword"?1:v[1]==="horse"?7:v[1]==="walk"?4:5, I=[]; for(let i=0;i<m;i++){ const g=zuEl("g",{},e); if(v[1]==="sword") zuEl("path",{d:"M-1.6,19 V-15 L0,-22 L1.6,-15 V19 z M-1.4,11 C-8,11 -9,8 -9,0 C-6,6 -5,7 -1.4,7 z M1.4,5 C8,5 9,2 9,-6 C6,0 5,1 1.4,1 z M-1.4,-1 C-8,-1 -9,-4 -9,-12 C-6,-6 -5,-5 -1.4,-5 z M1.4,-7 C8,-7 9,-10 9,-18 C6,-12 5,-11 1.4,-11 z",class:"sw"},g); else if(v[1]==="iron") zuEl("rect",{x:-6,y:-3.5,width:12,height:7,rx:1.5,class:"ir"},g); else zuEl("path",{d:v[1]==="horse"?"M-8,-7 L8,0 L-8,7 L-3,0 z":"M-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0",class:v[1]==="horse"?"hs":"wk"},g); I.push(g); } e._ride={L,n,I,k:v[1],T:{sword:4200,iron:2600,horse:1100,walk:5200}[v[1]]}; }
+    return {p,q,k,v,e,o}; }).filter(Boolean);
+  ZU.mv={over,st,ps,T,ride:[],t0:0}; zuCam(null); st.forEach(x=>{ if(x.e&&x.o.d) x.e.getBoundingClientRect(); }); zuTick(); }
+zuMoveInit.n=0;
+function zuMoveAt(f){ const M=ZU.mv, it=tts.items[tts.k]; if(!it) return; ZU.f0=f; ZU.t0=performance.now(); if(M) zuMoveSet(f); }
+function zuMoveSet(f){ const M=ZU.mv, i=M.ps.indexOf(tts.items[tts.k]&&tts.items[tts.k].el); if(i<0) return; const c=f*M.T[i].length+1, ge=p=>p&&(p[0]<i||p[0]===i&&p[1]<=c); let cam=null;
+  M.st.forEach(x=>{ const on=ge(x.p)&&!ge(x.q); if(x.k==="cam"){ if(on) cam=x.v; return; } if(on!==x.on){ x.on=on; x.e.classList.toggle("on",on); x.e.classList.toggle("off",ge(x.q)); if(x.e._ride) x.e._ride.t0=performance.now(); } });
+  zuCam(cam&&cam[2]<330?cam:null); }
+/* 動かす時計。止めている間は、図も止める */
+function zuTick(){ const M=ZU.mv; if(!M) return; const now=performance.now(), play=tts.st==="play", dt=Math.min(60,now-(M.last||now)); M.last=now; M.clk=(M.clk||0)+(play?dt:0); ZU.box.classList.toggle("zu-still",!play);
+  if(play&&tts.mode==="device"&&ZU.t0){ const it=tts.items[tts.k], n=it?it.sents.map(x=>x.length):[1], all=n.reduce((a,b)=>a+b,0), end=n.slice(0,tts.s+1).reduce((a,b)=>a+b,0)/all; zuMoveSet(Math.min(end-.002,ZU.f0+(now-ZU.t0)/1000*6.5*(tts.cfg.rate||1)/all)); }
+  M.st.forEach(x=>{ const R=x.e&&x.e._ride; if(!R||!x.on) return; if(R.c0==null||R.t!==R.t0){ R.c0=M.clk; R.t=R.t0; } const u=(M.clk-R.c0)/R.T; R.I.forEach((g,i)=>{ let q=u-i/R.I.length; if(R.k==="sword") q=Math.min(1,u); else if(q<0){ g.style.opacity=0; return; } else q%=1; const e=R.k==="sword"?q*q*(3-2*q):q, P=R.L.getPointAtLength(e*R.n), Q=R.L.getPointAtLength(Math.min(R.n,e*R.n+2)), Q0=R.L.getPointAtLength(Math.max(0,e*R.n-2)), A=R.k==="sword"?14:Math.atan2(Q.y-Q0.y,Q.x-Q0.x)*180/Math.PI; g.setAttribute("transform",`translate(${P.x},${P.y}) rotate(${A})${R.k==="sword"?" scale(1.7)":""}`); g.style.opacity=R.k==="sword"?1:Math.min(1,q*8,(1-q)*8); }); });
+  requestAnimationFrame(()=>{ if(ZU.mv===M) zuTick(); }); }
 /*ZU-END*/
 function ttsSpeak(){ const my=++tts.gen;
   while(tts.k<tts.items.length&&tts.s>=tts.items[tts.k].sents.length){ tts.k++; tts.s=0; }
@@ -96401,6 +96512,7 @@ window.an3Debug=A3;
    pack_out.py が先頭の t を <meta name="app-changes"> に入れる → 古い版のアプリは「新しい版があります」と一緒にそれを出す。
    新しい版を開いたら、まだ見ていない更新を見出しの下に出す（×で消す。見たものは localStorage の nihonshi_changes_seen に記録）。 */
 /*CHANGES-BEGIN*/const APP_CHANGES=[
+ {id:"2026-12-26-4", d:"12月26日", t:["図が、話に合わせて動く（読み上げ中）","動く地図「4〜5世紀の朝鮮半島と倭」（古代①）","横画面の、右に出る表の形（縦に積む）","iPadで、上の時計に図がかくれる所"]},
  {id:"2026-12-26-3", d:"12月26日", t:["図を見ながら聞く（読み上げ中、話している図が画面に残る）","授業の図の大きさ","動画「将軍は、なぜ敵に頭を下げたのか（観応の擾乱）」（中世④）"]},
  {id:"2026-12-26-2", d:"12月26日", t:["用語の史料（古代①〜中世⑥）","授業から用語の史料へ飛ぶ","授業の史料の読み上げ（古代①〜中世⑥）"]},
  {id:"2026-12-26", d:"12月26日", t:["中世①〜⑥の授業","中世①〜⑥の一問一答・穴埋め・用語・人物・語呂","古代①〜⑤の授業","古代①〜中世⑥の読み上げの声","読み上げの「自動で次へ」","授業の「動画で見る」"]},
