@@ -18,6 +18,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   if (e.request.url.includes('build-check')) return;   // 新しい版の確認（頭だけ読む）は保存しない
+  if (e.request.url.includes('.mp4')) return;   // 動画は通さない：少しずつ読む指定（Range）が消えて、iPhone で再生できなくなる・大きいのでためない
   e.respondWith(
     // no-cache：ブラウザに残った古い版を使わず、毎回サーバーに新しい版がないか確かめる
     fetch(e.request, { cache: 'no-cache' })
