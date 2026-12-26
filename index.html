@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="app-build" content="e6a430710a">
-<meta name="app-changes" content="新しい機能の説明（設定の「新しい機能を見る」でいつでも見られる）">
+<meta name="app-build" content="044618806e">
+<meta name="app-changes" content="直した：iPad・iPhoneで、図の字が箱からずれる・重なる・切れる所・直した：授業から用語や別の授業へ飛んだ時、飛んだ先が画面に出ない所">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0E1422">
@@ -777,25 +777,27 @@
   .viz .vs .vr>span{padding-top:8px;padding-bottom:6px;line-height:1.7;}
   /* 図を動かす（12-26） */
   #zuSafe{position:fixed;left:0;top:0;width:0;height:env(safe-area-inset-top);visibility:hidden;pointer-events:none;}
-  #zuDock svg text{transition:opacity .4s,transform .45s cubic-bezier(.3,1.7,.5,1);transform-box:fill-box;}
-  #zuDock.zu-dim svg text{opacity:.38;} #zuDock.zu-dim svg text.zu-hit,#zuDock.zu-dim .zu-mv text{opacity:1;}
-  #zuDock svg text.zu-hit{transform:scale(1.38);fill:#ffe9a8 !important;}
+  #zuDock svg text{transition:opacity .4s;}
+  #zuDock.zu-dim svg text{opacity:.62;} #zuDock.zu-dim svg text.zu-hit,#zuDock.zu-dim .zu-mv text,#zuDock.zu-dim svg text.zu-lit{opacity:1;}
+  #zuDock .zu-waku{fill:rgba(243,210,122,.16);stroke:#ffd978;stroke-width:2.4;pointer-events:none;animation:zuWaku .8s ease-in-out infinite alternate;} @keyframes zuWaku{from{stroke-opacity:.55;stroke-width:1.6;}to{stroke-opacity:1;stroke-width:3.4;}}
+  #zuDock svg text.zu-hit{fill:#ffe9a8 !important;}
+  #zuDock svg text.zu-cut,#zuDock.zu-dim svg text.zu-cut{opacity:0;}  /* 寄った時に、はしで切れる字は出さない */
   #zuDock .vr{transition:background .3s,opacity .4s,transform .45s cubic-bezier(.3,1.7,.5,1);transform-origin:0 50%;} #zuDock.zu-dim .vr{opacity:.4;} #zuDock.zu-dim .vr.zu-hit{opacity:1;transform:scale(1.035);background:rgba(243,210,122,.28);}
-  #zuDock .zu-ring{fill:none;stroke:#ffd978;stroke-width:2.6;transform-box:fill-box;transform-origin:center;opacity:0;animation:zuRing 1.5s ease-out infinite;} @keyframes zuRing{0%{transform:scale(.1);opacity:1;}100%{transform:scale(1);opacity:0;}}
-  .zu-mv .mv-area{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:50% 40%;transition:opacity .7s,transform 1.2s cubic-bezier(.2,.9,.3,1);filter:blur(1.5px);} .zu-mv .mv-area.on{opacity:1;transform:scale(1);} .zu-mv .mv-area.off{opacity:0;transform:scale(.55);}
+  #zuDock circle.zu-ring{fill:none;stroke:#ffd978;stroke-width:2.6;opacity:0;animation:zuRing 1.5s ease-out infinite;} @keyframes zuRing{0%{transform:scale(.1);opacity:1;}100%{transform:scale(1);opacity:0;}}
+  .zu-mv .mv-area{opacity:0;transform:scale(.2);transition:opacity .7s,transform 1.2s cubic-bezier(.2,.9,.3,1);filter:blur(1.5px);} .zu-mv .mv-area.on{opacity:1;transform:scale(1);} .zu-mv .mv-area.off{opacity:0;transform:scale(.55);}
   .zu-mv .mv-go{opacity:0;transition:opacity .5s;} .zu-mv .mv-go.on{opacity:1;} .zu-mv .mv-line{fill:none;stroke-linecap:round;stroke-dasharray:1 1.2;stroke-dashoffset:1.02;} .zu-mv .on>.mv-line{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s cubic-bezier(.4,0,.3,1);}
   .zu-mv .mv-flow{fill:none;stroke:#fff;stroke-opacity:.75;stroke-linecap:round;stroke-dasharray:1 16;opacity:0;} .zu-mv .on>.mv-flow{opacity:1;transition:opacity .4s 1.2s;animation:zuFlow .7s linear infinite;} @keyframes zuFlow{to{stroke-dashoffset:-17;}}
   .zu-mv .mv-head{opacity:0;} .zu-mv .on>.mv-head{opacity:1;transition:opacity .2s 1.1s;}
-  #zuDock .zu-mv text{font-family:var(--gothic);font-weight:700;} #zuDock .zu-mv .mv-lab{font-size:14px;paint-order:stroke;stroke:#0F1626;stroke-width:3px;opacity:0;transform:scale(.3);transform-origin:center;} #zuDock .zu-mv .mv-lab.on{opacity:1;transform:scale(1);} #zuDock .zu-mv .mv-lab.off{opacity:0;transform:translateY(-14px) scale(1.4);transition-duration:.9s;}
-  .zu-mv .mv-say{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .2s,transform .5s cubic-bezier(.3,1.9,.5,1);} .zu-mv .mv-say.on{opacity:1;transform:scale(1);animation:zuBob .9s ease-in-out .5s infinite alternate;} .zu-mv .mv-say rect{fill:#fff4d2;stroke:#0F1626;stroke-width:1.5;} #zuDock .zu-mv .mv-say text{fill:#1b1408;font-size:14px;} @keyframes zuBob{from{transform:translateY(0);}to{transform:translateY(-4px);}}
+  #zuDock .zu-mv text{font-family:var(--gothic);font-weight:700;} #zuDock .zu-mv .mv-lab{font-size:14px;paint-order:stroke;stroke:#0F1626;stroke-width:3px;opacity:0;transform:scale(.3);} #zuDock .zu-mv .mv-lab.on{opacity:1;transform:scale(1);} #zuDock .zu-mv .mv-lab.off{opacity:0;transform:translateY(-14px) scale(1.4);transition-duration:.9s;}
+  .zu-mv .mv-say{opacity:0;transform:scale(.2);transition:opacity .2s,transform .5s cubic-bezier(.3,1.9,.5,1);} .zu-mv .mv-say.on{opacity:1;transform:scale(1);animation:zuBob .9s ease-in-out .5s infinite alternate;} .zu-mv .mv-say rect{fill:#fff4d2;stroke:#0F1626;stroke-width:1.5;} #zuDock .zu-mv .mv-say text{fill:#1b1408;font-size:14px;} @keyframes zuBob{from{transform:translateY(0);}to{transform:translateY(-4px);}}
   .zu-mv .mv-boom{opacity:0;} .zu-mv .mv-boom.on{opacity:1;} .zu-mv .mv-boom path{fill:#ffd34d;stroke:#e0442b;stroke-width:2.5;stroke-linejoin:round;} .zu-mv .mv-boom.on>g{animation:zuBoom .55s ease-out infinite alternate;} @keyframes zuBoom{from{transform:scale(.55) rotate(-9deg);}to{transform:scale(1.1) rotate(9deg);}}
-  .zu-mv .mv-dots circle{transform:scale(0);transform-box:fill-box;transform-origin:center;stroke:#0F1626;stroke-width:1;transition:transform .5s cubic-bezier(.3,1.9,.5,1);} .zu-mv .mv-dots.on circle{transform:scale(1);}
+  .zu-mv .mv-dots circle{transform:scale(0);stroke:#0F1626;stroke-width:1;transition:transform .5s cubic-bezier(.3,1.9,.5,1);} .zu-mv .mv-dots.on circle{transform:scale(1);}
   .zu-mv .mv-stone{opacity:0;} .zu-mv .mv-stone.on{opacity:1;} .zu-mv .mv-stone>g{transform:translateY(20px) scaleY(0);transition:transform 1s cubic-bezier(.3,1.4,.5,1);} .zu-mv .mv-stone.on>g{transform:none;} .zu-mv .mv-stone path{fill:#8d8f96;stroke:#e9e2cf;stroke-width:1.2;} .zu-mv .mv-stone .ji{stroke:#2c2e35;stroke-width:1.6;stroke-dasharray:2.4 1.8;}
   .zu-mv .mv-nana{opacity:0;transition:opacity .4s;} .zu-mv .mv-nana.on{opacity:1;} .zu-mv .mv-nana .bg{fill:#0c1322;fill-opacity:.93;stroke:#a88e4e;stroke-width:1;} .zu-mv .mv-nana .ha{fill:#cfa04a;stroke:#fff0c4;stroke-width:1.4;stroke-linejoin:round;} .zu-mv .mv-nana .saki{fill:#ff8a4d;} #zuDock .zu-mv .mv-nana text{font-size:19px;fill:#ffe9a8;} #zuDock .zu-mv .mv-nana text.big{font-size:32px;fill:#ffb27a;}
-  .zu-mv .mv-nana>g{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .25s,transform .5s cubic-bezier(.3,1.8,.5,1);} .zu-mv .mv-nana.on>g{opacity:1;transform:none;}
-  .zu-mv .mv-pop{opacity:0;transition:opacity .3s;} .zu-mv .mv-pop.on{opacity:1;} .zu-mv .mv-pop>g{transform:scale(0);transform-box:fill-box;transform-origin:50% 100%;transition:transform .55s cubic-bezier(.3,1.9,.5,1);} .zu-mv .mv-pop.on>g{transform:none;} .zu-mv .tate{fill:#f4ecd6;stroke:#1b1408;stroke-width:1.2;} .zu-mv .ishi{fill:#8d8f96;stroke:#1b1408;stroke-width:1;}
-  .zu-mv .hi1{fill:#ff5a2b;} .zu-mv .hi2{fill:#ffd34d;} .zu-mv .hi1,.zu-mv .hi2{transform-box:fill-box;transform-origin:50% 100%;animation:zuHi .35s ease-in-out infinite alternate;} .zu-mv .hi2{animation-duration:.24s;} @keyframes zuHi{from{transform:scale(1,.85) skewX(-5deg);}to{transform:scale(.92,1.18) skewX(6deg);}}
-  .zu-mv .mv-storm>g{transform-origin:center;} .zu-mv .uzu{transform-box:fill-box;transform-origin:center;animation:zuUzu 1.5s linear infinite;} @keyframes zuUzu{to{transform:rotate(-360deg);}} .zu-mv .kumo{fill:#dfe9ff;fill-opacity:.2;} .zu-mv .kaze{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-opacity:.9;} .zu-mv .me{fill:#0f1626;stroke:#fff;stroke-width:2;}
+  .zu-mv .mv-nana>g{opacity:0;transform:scale(.2);transition:opacity .25s,transform .5s cubic-bezier(.3,1.8,.5,1);} .zu-mv .mv-nana.on>g{opacity:1;transform:none;}
+  .zu-mv .mv-pop{opacity:0;transition:opacity .3s;} .zu-mv .mv-pop.on{opacity:1;} .zu-mv .mv-pop>g{transform:scale(0);transition:transform .55s cubic-bezier(.3,1.9,.5,1);} .zu-mv .mv-pop.on>g{transform:none;} .zu-mv .tate{fill:#f4ecd6;stroke:#1b1408;stroke-width:1.2;} .zu-mv .ishi{fill:#8d8f96;stroke:#1b1408;stroke-width:1;}
+  .zu-mv .hi1{fill:#ff5a2b;} .zu-mv .hi2{fill:#ffd34d;} .zu-mv .hi1,.zu-mv .hi2{animation:zuHi .35s ease-in-out infinite alternate;} .zu-mv .hi2{animation-duration:.24s;} @keyframes zuHi{from{transform:scale(1,.85) skewX(-5deg);}to{transform:scale(.92,1.18) skewX(6deg);}}
+   .zu-mv .uzu{animation:zuUzu 1.5s linear infinite;} @keyframes zuUzu{to{transform:rotate(-360deg);}} .zu-mv .kumo{fill:#dfe9ff;fill-opacity:.2;} .zu-mv .kaze{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-opacity:.9;} .zu-mv .me{fill:#0f1626;stroke:#fff;stroke-width:2;}
   .zu-mv .mv-wall{opacity:0;transition:opacity .2s;} .zu-mv .mv-wall.on{opacity:1;} .zu-mv .mv-wall path{fill:none;} .zu-mv .mv-wall .b{stroke:#e9e2cf;stroke-dasharray:1 1.2;stroke-dashoffset:1.02;} .zu-mv .mv-wall.on .b{stroke-dashoffset:0;transition:stroke-dashoffset 2s linear;} .zu-mv .mv-wall .a{stroke:#8d8f96;stroke-dasharray:4.4 1.4;opacity:0;} .zu-mv .mv-wall.on .a{opacity:1;transition:opacity .5s 1.6s;}
   .zu-mv .fune{fill:#e7c48a;stroke:#1b1408;stroke-width:1;} .zu-mv .ho{fill:#fff;stroke:#1b1408;stroke-width:1;} .zu-mv .yane{fill:#e0633f;stroke:#1b1408;stroke-width:1;} .zu-mv .hashira{fill:#fff1cf;stroke:#1b1408;stroke-width:1;} .zu-mv .kin{fill:#ffd34d;stroke:#7a5410;stroke-width:1;}
   .zu-mv .mv-ride{opacity:0;transition:opacity .4s;} .zu-mv .mv-ride.on{opacity:1;} .zu-mv .mv-road{fill:none;stroke:#fff;stroke-opacity:.28;stroke-width:2;stroke-dasharray:4 5;} .zu-mv .sw{fill:#ffe08a;stroke:#3a2a10;stroke-width:.6;stroke-linejoin:round;} .zu-mv .ir{fill:#cfd6e4;stroke:#0F1626;stroke-width:1.2;} .zu-mv .hs{fill:#ff8a66;stroke:#0F1626;stroke-width:1;} .zu-mv .wk{fill:#8fbcff;stroke:#0F1626;stroke-width:1;}
@@ -1198,8 +1200,13 @@ function switchSec(k){ if(k!=="lesson") ttsStop(); { const nb=document.getElemen
   document.querySelectorAll(".sec").forEach(s=>s.classList.remove("active"));
   document.getElementById("sec-"+k).classList.add("active"); if(window.an3Sec) an3Sec(k); if(window.dzSec) dzSec(k);
   if(k==="quiz"&&!today&&!todayOff&&activeId!=="seiri"&&todayCount()>0) startToday(false);  /* 一問一答を開いたら、まず今日のぶん */
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo(0,0);   // なめらかに動かさない：iPad では、このあと飛んだ先から上へもどされる
 }
+/* 飛ぶ：t＝要素か、上からの高さ。すぐ動かし、そのあと画面から外れていたら直す（指でさわったら、もう直さない） */
+function jumpTo(t,top){ let stop=false; const q=()=>{ stop=true; }, ev=["touchstart","wheel","keydown","mousedown"]; ev.forEach(e=>window.addEventListener(e,q,{passive:true,once:true})); jumpTo.n=(jumpTo.n||0)+1; const id=jumpTo.n;
+  const go=first=>{ if(stop||id!==jumpTo.n) return; if(typeof t==="number"){ if(first||Math.abs(window.scrollY-Math.min(t,document.documentElement.scrollHeight-innerHeight))>40) window.scrollTo(0,t); return; }
+    if(!t.isConnected) return; const r=t.getBoundingClientRect(), m=top?84:Math.max(84,(innerHeight-r.height)/2); if(first||r.top<40||r.top>innerHeight-Math.min(r.height,innerHeight*.5)) window.scrollTo(0,Math.max(0,window.scrollY+r.top-m)); };
+  go(true); [90,260,600,1100].forEach(d=>setTimeout(()=>go(false),d)); setTimeout(()=>ev.forEach(e=>window.removeEventListener(e,q)),1200); }
 function toast(msg){ const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200); }
 
 /* ---- render: header ---- */
@@ -1277,7 +1284,7 @@ function highlightInBody(body,mark){
 function quizToLesson(idx,mark){
   switchSec("lesson"); showLesson(idx); readHold=true;
   setTimeout(()=>{ const body=document.getElementById("lBody"); const el=highlightInBody(body,mark);
-    if(el) el.scrollIntoView({behavior:"smooth",block:"center"}); },90);
+    if(el) jumpTo(el); },90);
 }
 
 /* ---- render: quiz ---- */
@@ -1673,7 +1680,7 @@ document.addEventListener("click",async e=>{ const b=e.target.closest(".xref"); 
   if(pid!==activeId) await goPack(pid,idx); else showLesson(idx);
   if(activeSec!=="lesson") switchSec("lesson"); showBack(); readHold=true;
   setTimeout(()=>{ const body=document.getElementById("lBody"); const el=mark?highlightInBody(body,mark):null;
-    if(el) el.scrollIntoView({behavior:"smooth",block:"center"}); else toLessonTop(); },140); });
+    if(el) jumpTo(el); else toLessonTop(); },140); });
 /*SEIRI-TOC*/document.addEventListener("click",e=>{ const b=e.target.closest(".tocb"); if(!b) return; const box=b.closest("#lBody,#akaBody"); if(!box) return;
   const el=box.querySelector('[data-card="'+b.dataset.c+'"]'); if(!el) return; box.querySelectorAll(".mm.hl-jump").forEach(x=>x.classList.remove("hl-jump")); el.classList.add("hl-jump"); el.scrollIntoView({behavior:"smooth",block:"start"}); });
 /* ---- 授業のあいだを飛ぶ（「ここで思い出そう」→ その授業、授業 →「整理する」のカード）と、もどる ---- */
@@ -1688,18 +1695,18 @@ document.addEventListener("click",async e=>{ const b=e.target.closest(".jump"); 
   if(activeSec!=="lesson") switchSec("lesson"); showBack(); readHold=true;
   setTimeout(()=>{ const body=document.getElementById("lBody"); let el=null;
     if(mark){ el=body.querySelector('[data-card="'+mark+'"]'); if(el) el.classList.add("hl-jump"); else el=highlightInBody(body,mark); }
-    if(el) el.scrollIntoView({behavior:"smooth",block:el.classList.contains("mm")?"start":"center"}); else toLessonTop(); },140);
+    if(el) jumpTo(el,el.classList.contains("mm")); else toLessonTop(); },140);
 });
 /* 授業の史料の名前 → 用語のその項目へ（2026-12-26）。もどるときは「もとの授業にもどる」 */
 document.addEventListener("click",async e=>{ const b=e.target.closest(".sy-go,.sy-a"); if(!b||!b.dataset.t) return; e.preventDefault(); e.stopPropagation();
   const pid=b.dataset.p, n=b.dataset.t; if(!packsById[pid]) return; const y0=window.scrollY, p0=activeId, i0=lIdx;
   backStack.push({p:p0,i:i0,y:y0}); if(backStack.length>12) backStack.shift(); readHold=true;
   switchSec("terms"); if(pid!==activeId) await goPack(pid,0); curTag=""; document.getElementById("termSearch").value=""; renderTermsSection(); showBack();
-  setTimeout(()=>{ const el=[...document.querySelectorAll("#termList .term")].find(x=>x.dataset.n===n); if(!el) return; el.classList.add("sy-hit"); el.scrollIntoView({behavior:"auto",block:"center"}); },60);
+  setTimeout(()=>{ const el=[...document.querySelectorAll("#termList .term")].find(x=>x.dataset.n===n); if(!el) return; el.classList.add("sy-hit"); jumpTo(el); },60);
 },true);
 document.getElementById("backBtn").addEventListener("click",async()=>{ const s0=backStack.pop(); if(!s0){showBack();return;}
   if(s0.p!==activeId) await goPack(s0.p,s0.i); else showLesson(s0.i);
-  if(activeSec!=="lesson") switchSec("lesson"); showBack(); document.getElementById("readBar").hidden=true; setTimeout(()=>window.scrollTo(0,s0.y),60); });
+  if(activeSec!=="lesson") switchSec("lesson"); showBack(); document.getElementById("readBar").hidden=true; setTimeout(()=>jumpTo(s0.y),60); });
 document.getElementById("todayExit").addEventListener("click",e=>{ if(today){todayOff=true;exitToday();renderQuizSection();} else if(e.currentTarget.dataset.none==="1"){ toast("今日の復習は終わり。このセットの一問一答をどうぞ"); } else {todayOff=false;startToday(todayCount()===0);} });
 document.getElementById("akaHide").addEventListener("click",()=>{document.querySelectorAll("#akaBody .k").forEach(k=>k.classList.remove("open"));akaCount();});
 document.getElementById("akaShow").addEventListener("click",()=>{document.querySelectorAll("#akaBody .k").forEach(k=>k.classList.add("open"));akaCount();});
@@ -1996,17 +2003,27 @@ function ttsMark(el){ document.querySelectorAll(".tts-cur").forEach(x=>x.classLi
 const ZU_NS="http://www.w3.org/2000/svg";
 function zuEl(n,a,p){ const e=document.createElementNS(ZU_NS,n); for(const k in a) k==="text"?e.textContent=a[k]:e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
 /* 寄る・もどる。b＝見せたい範囲（図の中の座標）。形（たて横の比）は変えないので、小窓の大きさは動かない */
-function zuCam(b){ const s=ZU.box&&ZU.box.querySelector("svg"); if(!s) return; const c=ZU.cam||(ZU.cam={s,o:(v=>[v.x,v.y,v.width,v.height])(s.viewBox.baseVal),id:0}); if(c.s!==s) return; const o=c.o; let g=o;
+function zuCam(b){ const s=ZU.box&&ZU.box.querySelector("svg"); if(!s) return; const c=ZU.cam||(ZU.cam={s,o:(v=>[v.x,v.y,v.width,v.height])(s.viewBox.baseVal),id:0}); if(c.s!==s) return; const o=c.o; let g=o; c.b=b;
+  if(b){ const A=[...s.querySelectorAll("text")].filter(t=>!t.closest(".zu-mv,defs")).map(t=>[t,t.getBBox()]), H=A.filter(x=>x[0].classList.contains("zu-hit")); A.filter(([t,q])=>H.some(([h,p])=>h===t||Math.min(p.x+p.width,q.x+q.width)>Math.max(p.x,q.x)&&Math.max(q.y-p.y-p.height,p.y-q.y-q.height)<3)).forEach(([t,q])=>{ const m=6, x=Math.min(b[0],q.x-m), y=Math.min(b[1],q.y-m); b=[x,y,Math.max(b[0]+b[2],q.x+q.width+m)-x,Math.max(b[1]+b[3],q.y+q.height+m)-y]; }); }  // 話に出た地名は、かならず画面に入れる
   if(b){ let w=Math.max(b[2],b[3]*o[2]/o[3],o[2]*.5); w=Math.min(w,o[2]); const h=w*o[3]/o[2]; g=[Math.min(Math.max(b[0]+b[2]/2-w/2,o[0]),o[0]+o[2]-w),Math.min(Math.max(b[1]+b[3]/2-h/2,o[1]),o[1]+o[3]-h),w,h]; }
-  const k=g.map(x=>x.toFixed(1)).join(); if(c.k===k) return; c.k=k; const f=(v=>[v.x,v.y,v.width,v.height])(s.viewBox.baseVal), t0=performance.now(), id=++c.id, D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:1000;
+  c.g=g; const k=g.map(x=>x.toFixed(1)).join(); if(c.k===k) return; c.k=k; s.querySelectorAll("text").forEach(t=>{ if(t.closest(".zu-mv,defs")) return; const q=t.getBBox(), X=q.x+q.width, Y=q.y+q.height, m=2.5, inn=(q.x>=g[0]-m||g[0]<=o[0]+.5&&X>g[0]+4)&&(X<=g[0]+g[2]+m||g[0]+g[2]>=o[0]+o[2]-.5&&q.x<g[0]+g[2]-4)&&q.y>=g[1]-m&&Y<=g[1]+g[3]+m; t.classList.toggle("zu-cut",g!==o&&!inn); }); const f=(v=>[v.x,v.y,v.width,v.height])(s.viewBox.baseVal), t0=performance.now(), id=++c.id, D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:1000;
   const go=t=>{ if(ZU.cam!==c||id!==c.id) return; const q=Math.min(1,(t-t0)/D), e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2; s.setAttribute("viewBox",f.map((x,i)=>x+(g[i]-x)*e).join(" ")); if(q<1) requestAnimationFrame(go); }; requestAnimationFrame(go); }
-/* いまの文に出た所を、大きく */
+/* いまの文に出た所を、大きく。箱に入った字は箱ごと、地図の字は字だけ。大きさは属性の transform で変える（CSS の transform-box は iPad の Safari で場所がずれる。12-26） */
+function zuBoxOf(e,s){ if(e._bx!==undefined) return e._bx; const q=e.getBBox(), X=q.x+q.width/2, Y=q.y+q.height/2, V=s.viewBox.baseVal, T=[...s.querySelectorAll("text")]; let best=null;
+  s.querySelectorAll("rect").forEach(b=>{ if(b.closest("defs,.zu-mv,clipPath")||b.hasAttribute("transform")) return; const x=b.x.baseVal.value, y=b.y.baseVal.value, w=b.width.baseVal.value, h=b.height.baseVal.value; if(w<24||h<14||w*h>V.width*V.height*.3||X<x||X>x+w||Y<y||Y>y+h||q.x<x-1||q.x+q.width>x+w+1) return; if(!best||w*h<best.w*best.h) best={b,x,y,w,h}; });
+  if(best){ best.t=T.filter(t=>{ const z=t.getBBox(), a=z.x+z.width/2, c=z.y+z.height/2; return a>best.x&&a<best.x+best.w&&c>best.y&&c<best.y+best.h; }); if(best.t.length>5) best=null; } return e._bx=best; }
+function zuGrow(L){ const g=ZU.grow=(ZU.grow||0)+1, D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:420, t0=performance.now();
+  const go=t=>{ if(g!==ZU.grow) return; const u=Math.min(1,Math.max(0,(t-t0)/D)), e=1+2.2*Math.pow(u-1,3)+1.2*Math.pow(u-1,2); L.forEach(o=>{ const k=1+(o.s-1)*e; o.els.forEach(x=>x.setAttribute("transform",`translate(${(o.x*(1-k)).toFixed(2)},${(o.y*(1-k)).toFixed(2)}) scale(${k.toFixed(4)})`)); }); if(u<1) requestAnimationFrame(go); }; go(t0); requestAnimationFrame(go); }
 function zuPop(h){ const E=new Set(h.map(x=>x.e)), b=ZU.box, s=b.querySelector("svg"); ZU.units.forEach(x=>x.e.classList.toggle("zu-hit",E.has(x.e))); b.classList.toggle("zu-dim",E.size>0); if(!s) return;
-  b.querySelectorAll(".zu-ring").forEach(x=>x.remove()); let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; const C=[...s.querySelectorAll("circle:not(.mv)")];
-  E.forEach(e=>{ if(e.tagName!=="text") return; const a=e.getAttribute("text-anchor"), q=e.getBBox(); { const V=(ZU.cam&&ZU.cam.o)||[0,0,330], m=q.width*.2; e.style.transformOrigin=(a==="end"?(q.x-m*2<V[0]?"0%":"100%"):a==="middle"?(q.x-m<V[0]?"0%":q.x+q.width+m>V[0]+V[2]?"100%":"50%"):q.x+q.width+m*2>V[0]+V[2]?"100%":"0%")+" 60%"; } x0=Math.min(x0,q.x); y0=Math.min(y0,q.y); x1=Math.max(x1,q.x+q.width); y1=Math.max(y1,q.y+q.height); if(!e.closest(".zu-mv")) e.parentNode.insertBefore(e,ZU.mv?ZU.mv.over:null);
+  (ZU.up||[]).forEach(x=>{ x.removeAttribute("transform"); x.classList.remove("zu-lit"); }); ZU.up=[]; b.querySelectorAll(".zu-ring,.zu-waku").forEach(x=>x.remove()); if(ZU.mv&&ZU.cam&&ZU.cam.b) zuCam(ZU.cam.b0||ZU.cam.b); if(!E.size) return;
+  const V=ZU.cam?(ZU.cam.g||ZU.cam.o):(v=>[v.x,v.y,v.width,v.height])(s.viewBox.baseVal), C=[...s.querySelectorAll("circle")].filter(c=>!c.closest(".zu-mv,defs")&&c.r.baseVal.value<8), T=[...s.querySelectorAll("text")].filter(t=>!t.closest(".zu-mv")), L=[], seen=new Set(), R0=[...s.querySelectorAll("rect")].filter(o=>!o.closest("defs,.zu-mv,clipPath"));
+  E.forEach(e=>{ if(e.tagName!=="text"||e.hasAttribute("transform")) return; const B=zuBoxOf(e,s);
+    if(B){ if(seen.has(B.b)) return; seen.add(B.b); const x=B.x+B.w/2, y=B.y+B.h/2, k=B.w*B.h>V[2]*V[3]*.1?1:Math.max(1,Math.min(1.09,2*(x-V[0]-2)/B.w,2*(V[0]+V[2]-2-x)/B.w,2*(y-V[1]-2)/B.h,2*(V[1]+V[3]-2-y)/B.h,...R0.filter(o=>o!==B.b).map(o=>{ const X=o.x.baseVal.value, Y=o.y.baseVal.value, W=o.width.baseVal.value, H=o.height.baseVal.value, gx=Math.max(X-B.x-B.w,B.x-X-W), gy=Math.max(Y-B.y-B.h,B.y-Y-H); return gx<0&&gy<0||W<24&&H<14?9:gx>=gy?1+gx*.8/B.w:1+gy*.8/B.h; }))), w=zuEl("rect",{x:B.x,y:B.y,width:B.w,height:B.h,rx:B.b.getAttribute("rx")||4,class:"zu-waku"}); B.b.parentNode.insertBefore(w,B.b.nextSibling); const els=[B.b,w,...B.t].filter(z=>z===w||!z.hasAttribute("transform")); els.forEach(z=>z.classList.add("zu-lit")); L.push({els,x,y,s:k}); return; }
+    if(seen.has(e)) return; const q0=e.getBBox(), a=getComputedStyle(e).textAnchor, near=(c,t)=>{ if(t.hasAttribute("transform")||getComputedStyle(t).textAnchor!==a||seen.has(t)) return false; const p=c.getBBox(), z=t.getBBox(), g=Math.max(z.y-p.y-p.height,p.y-z.y-z.height), dx=a==="end"?z.x+z.width-p.x-p.width:a==="middle"?z.x+z.width/2-p.x-p.width/2:z.x-p.x; return Math.abs(dx)<1.5&&g<3; }, G=(g=>{ for(let i=0;i<g.length&&g.length<5;i++) T.forEach(t=>{ if(!g.includes(t)&&near(g[i],t)) g.push(t); }); return g; })([e]), zb=G.map(t=>t.getBBox()), q=(X=>({x:X[0],y:X[1],width:X[2]-X[0],height:X[3]-X[1]}))([Math.min(...zb.map(z=>z.x)),Math.min(...zb.map(z=>z.y)),Math.max(...zb.map(z=>z.x+z.width)),Math.max(...zb.map(z=>z.y+z.height))]); G.forEach(t=>seen.add(t)); const x=a==="end"?q.x+q.width:a==="middle"?q.x+q.width/2:q.x, y=q.y+q.height*.62, O=T.filter(t=>!G.includes(t)).map(t=>t.getBBox()), at=(k,q)=>({x:x+(q.x-x)*k,y:y+(q.y-y)*k,width:q.width*k,height:q.height*k}), ov=(m,n)=>Math.min(m.x+m.width,n.x+n.width)-Math.max(m.x,n.x)>1&&Math.min(m.y+m.height*.86,n.y+n.height*.86)-Math.max(m.y+m.height*.08,n.y+n.height*.16)>.5;
+    const k=[1.38,1.28,1.18,1.1].find(k=>{ const z=at(k,q); return z.x>=V[0]+V[2]*.018&&z.x+z.width<=V[0]+V[2]*.982&&z.y>=V[1]&&z.y+z.height<=V[1]+V[3]&&!zb.some(m=>O.some(n=>ov(at(k,m),n)&&!ov(m,n))); })||1; G.forEach(t=>t.classList.add("zu-lit")); L.push({els:G,x,y,s:k}); if(ZU.mv) G.forEach(t=>t.parentNode===ZU.mv.top.parentNode&&t.parentNode.insertBefore(t,ZU.mv.top));
     let n=null, d=20; C.forEach(c=>{ const X=c.cx.baseVal.value, Y=c.cy.baseVal.value, r=Math.hypot(Math.max(q.x-X,0,X-q.x-q.width),Math.max(q.y-Y,0,Y-q.y-q.height)); if(r<d){ d=r; n=c; } });
-    if(n) [0,.55].forEach(z=>zuEl("circle",{cx:n.cx.baseVal.value,cy:n.cy.baseVal.value,r:26,class:"zu-ring",style:`animation-delay:${z}s`},s)); });
-  if(!ZU.mv) zuCam(x1>x0?[x0-34,y0-34,x1-x0+68,y1-y0+68]:null); }
+    if(n) [0,.55].forEach(z=>zuEl("circle",{r:26,class:"zu-ring",style:`animation-delay:${z}s`},zuEl("g",{class:"zu-ring",transform:`translate(${n.cx.baseVal.value},${n.cy.baseVal.value})`},s))); });
+  ZU.up=L.flatMap(o=>o.els); zuGrow(L); }
 /* 台本：セット:[[図の見出しの言葉, [[合図の言葉, 動き, …, {u:消える合図}],…]],…]。合図は、その図の段落を上から順にさがす
    area=国の色 / go=矢印（w:1で矢じりなし＝川・壁）/ shiro=城 / fire=火 / storm=あらし / wall=石の壁 / lab=字 / say=吹き出し / boom=ぶつかる / ride=物が動く / cam=寄る（なし＝全体） */
 const ZU_MOVE={kodai:[["4〜5世紀の朝鮮半島と倭",[
@@ -2055,12 +2072,12 @@ chusei3:[["モンゴル襲来",[
  ["1279年","cam",0,0,330,347],["東路軍と","go","M86,40 C126,86 146,150 188,206 C204,216 216,221 230,226","#e8694c",14,{u:"船は沈み"}],["江南軍だ","go","M-6,338 C60,312 130,290 222,240","#ff9a4d",16,{u:"船は沈み"}],["上陸できない","cam",150,130,180,190],["上陸できない","boom",238,230,{u:"暴風雨"}],["足止め","ride","M196,196 C226,206 226,238 200,240","ship",{u:"船は沈み"}],["暴風雨","storm",212,214,{u:"この二度の"}]]]]};
 /* 動く部品を1つ作る（お知らせの見本でも使う） */
 function zuPart(k,v,o,under,mid,over){ let e=null;
-  if(k==="area") e=zuEl("polygon",{points:v[0],class:"mv-area"+(o.d?" mv-now":""),style:`fill:${v[1]}`},under);
+  if(k==="area") { const P=v[0].split(" ").map(q=>q.split(",").map(Number)), X=(Math.min(...P.map(q=>q[0]))+Math.max(...P.map(q=>q[0])))/2, Y=(Math.min(...P.map(q=>q[1]))+Math.max(...P.map(q=>q[1])))/2; e=zuEl("polygon",{points:P.map(q=>(q[0]-X)+","+(q[1]-Y)).join(" "),class:"mv-area"+(o.d?" mv-now":""),style:`fill:${v[1]}`},zuEl("g",{transform:`translate(${X},${Y})`},under)); }
   else if(k==="go"){ e=zuEl("g",{class:"mv-go"},mid); const w=v[2], L=zuEl("path",{d:v[0],class:"mv-line",pathLength:1,style:`stroke:${v[1]};stroke-width:${w}`},e), F=zuEl("path",{d:v[0],class:"mv-flow",style:`stroke-width:${w*.36}`},e), n=L.getTotalLength(), P=L.getPointAtLength(n), Q=L.getPointAtLength(n-4), A=Math.atan2(P.y-Q.y,P.x-Q.x)*180/Math.PI, z=w*1.25; if(!o.w) zuEl("path",{d:`M0,${-z} L${z*1.5},0 L0,${z} z`,class:"mv-head",transform:`translate(${P.x},${P.y}) rotate(${A})`,style:`fill:${v[1]}`},e); }
-  else if(k==="lab") e=zuEl("text",{x:v[0],y:v[1],"text-anchor":"middle",class:"mv-lab",style:`fill:${v[3]}`,text:v[2]},over);
-  else if(k==="say"){ e=zuEl("g",{class:"mv-say"},over); const t=v[2], w=t.length*15+18; zuEl("rect",{x:v[0]-w/2,y:v[1]-15,width:w,height:27,rx:13},e); zuEl("text",{x:v[0],y:v[1]+4.5,"text-anchor":"middle",text:t},e); }
+  else if(k==="lab") e=zuEl("text",{x:0,y:0,"text-anchor":"middle",class:"mv-lab",style:`fill:${v[3]}`,text:v[2]},zuEl("g",{transform:`translate(${v[0]},${v[1]})`},over));
+  else if(k==="say"){ e=zuEl("g",{class:"mv-say"},zuEl("g",{transform:`translate(${v[0]},${v[1]})`},over)); const t=v[2], w=t.length*15+18; zuEl("rect",{x:-w/2,y:-15,width:w,height:27,rx:13},e); zuEl("text",{x:0,y:4.5,"text-anchor":"middle",text:t},e); }
   else if(k==="boom"){ e=zuEl("g",{class:"mv-boom",transform:`translate(${v[0]},${v[1]}) scale(${o.big?1.7:1.1})`},over); const g=zuEl("g",{},e); zuEl("path",{d:"M0,-20 L5,-7 L18,-11 L9,1 L19,11 L5,9 L0,21 L-5,9 L-19,11 L-9,1 L-18,-11 L-5,-7 z"},g); }
-  else if(k==="dots"){ e=zuEl("g",{class:"mv-dots"},over); v[0].split(" ").forEach((q,i)=>{ const [X,Y]=q.split(","); zuEl("circle",{cx:X,cy:Y,r:4.2,class:"mv",style:`fill:${v[1]};transition-delay:${i*.12}s`},e); }); }
+  else if(k==="dots"){ e=zuEl("g",{class:"mv-dots"},over); v[0].split(" ").forEach((q,i)=>{ const [X,Y]=q.split(","); zuEl("circle",{r:4.2,class:"mv",style:`fill:${v[1]};transition-delay:${i*.12}s`},zuEl("g",{transform:`translate(${X},${Y})`},e)); }); }
   else if(k==="nana"){ e=zuEl("g",{class:"mv-nana",transform:"translate(165,0)"},over); const B=[[1,-1,330],[2,1,300],[3,-1,265],[4,1,235],[5,-1,200],[6,1,170]];
     if(v[0]===0){ zuEl("rect",{x:-118,y:58,width:236,height:352,rx:18,class:"bg"},e); zuEl("path",{d:"M-7,362 L-7,122 L0,92 L7,122 L7,362 L4,392 L-4,392 z",class:"ha"},e); }
     else if(v[0]===1) B.forEach(([n,q,y],i)=>{ const g=zuEl("g",{style:`transition-delay:${i*.42}s`},e); zuEl("path",{d:`M${q*6},${y} C${q*30},${y} ${q*40},${y-8} ${q*42},${y-52} C${q*28},${y-30} ${q*22},${y-20} ${q*6},${y-18} z`,class:"ha"},g); zuEl("text",{x:q*64,y:y-18,"text-anchor":"middle",text:n},g); });
@@ -2076,15 +2093,15 @@ function zuMoveInit(c,f,sc){ const s=c.querySelector("svg"); if(!s) return;
   const ps=tts.items.filter(x=>{ const o=zuPlan().get(x.el); return o&&(o.f===f||o.f2===f); }).map(x=>x.el), T=ps.map(zuText), at=(w,a)=>{ for(let i=a[0];i<T.length;i++){ const j=T[i].indexOf(w,i===a[0]?a[1]:0); if(j>=0) return [i,j]; } return null; };
   const land=[...s.querySelectorAll("path")].filter(p=>(p.getAttribute("d")||"").length>300), G=zuEl("g",{class:"zu-mv"}), first=s.querySelector(":scope>circle,:scope>text"), id="zuLand"+(++zuMoveInit.n), cl=zuEl("clipPath",{id},G); land.forEach(p=>zuEl("path",{d:p.getAttribute("d")},cl));
   s.querySelectorAll('[style*="dasharray"],[stroke-dasharray],[marker-end]').forEach(x=>{ if(!x.closest(".zu-mv")) x.style.display="none"; });
-  const under=zuEl("g",{"clip-path":`url(#${id})`},G); s.insertBefore(G,first); const mid=zuEl("g",{},G), over=zuEl("g",{class:"zu-mv"},s); under.style.opacity=.72;
-  let cur=[0,0]; const st=sc[1].map(x=>{ const o=typeof x[x.length-1]==="object"?x[x.length-1]:{}, a=x.filter(y=>typeof y!=="object"), p=at(a[0],cur); if(!p){ console.warn("図の台本：合図が無い",a[0]); return null; } cur=p; const q=o.u?at(o.u,p):null; if(o.u&&!q) console.warn("図の台本：消える合図が無い",o.u); const k=a[1], v=a.slice(2), e=zuPart(k,v,o,under,mid,over);
+  const under=zuEl("g",{"clip-path":`url(#${id})`},G); s.insertBefore(G,first); const mid=zuEl("g",{},G), over=zuEl("g",{class:"zu-mv"},s); s.querySelectorAll(":scope>text").forEach(t=>s.appendChild(t)); const top=zuEl("g",{class:"zu-mv"},s);  /* 地名は、動く絵より上に */ under.style.opacity=.72;
+  let cur=[0,0]; const st=sc[1].map(x=>{ const o=typeof x[x.length-1]==="object"?x[x.length-1]:{}, a=x.filter(y=>typeof y!=="object"), p=at(a[0],cur); if(!p){ console.warn("図の台本：合図が無い",a[0]); return null; } cur=p; const q=o.u?at(o.u,p):null; if(o.u&&!q) console.warn("図の台本：消える合図が無い",o.u); const k=a[1], v=a.slice(2), e=zuPart(k,v,o,under,mid,/^(say|nana|lab)$/.test(k)?top:over);
     return {p,q,k,v,e,o}; }).filter(Boolean);
-  ZU.mv={over,st,ps,T,ride:[],t0:0}; zuCam(null); st.forEach(x=>{ if(x.e&&x.o.d) x.e.getBoundingClientRect(); }); zuTick(); }
+  ZU.mv={over,top,st,ps,T,ride:[],t0:0}; zuCam(null); st.forEach(x=>{ if(x.e&&x.o.d) x.e.getBoundingClientRect(); }); zuTick(); }
 zuMoveInit.n=0;
 function zuMoveAt(f){ const M=ZU.mv, it=tts.items[tts.k]; if(!it) return; ZU.f0=f; ZU.t0=performance.now(); if(M) zuMoveSet(f); }
 function zuMoveSet(f){ const M=ZU.mv, i=M.ps.indexOf(tts.items[tts.k]&&tts.items[tts.k].el); if(i<0) return; const c=f*M.T[i].length+1, ge=p=>p&&(p[0]<i||p[0]===i&&p[1]<=c); let cam=null;
   M.st.forEach(x=>{ const on=ge(x.p)&&!ge(x.q); if(x.k==="cam"){ if(on) cam=x.v; return; } if(on!==x.on){ x.on=on; x.e.classList.toggle("on",on); x.e.classList.toggle("off",ge(x.q)); if(x.e._ride) x.e._ride.t0=performance.now(); } });
-  zuCam(cam&&cam[2]<330?cam:null); }
+  zuCam(cam&&cam[2]<330?cam:null); if(ZU.cam) ZU.cam.b0=cam; }
 /* 動かす時計。止めている間は、図も止める */
 function zuTick(){ const M=ZU.mv; if(!M) return; const now=performance.now(), play=tts.st==="play", dt=Math.min(60,now-(M.last||now)); M.last=now; M.clk=(M.clk||0)+(play?dt:0); ZU.box.classList.toggle("zu-still",!play);
   if(play&&tts.mode==="device"&&ZU.t0){ const it=tts.items[tts.k], n=it?it.sents.map(x=>x.length):[1], all=n.reduce((a,b)=>a+b,0), end=n.slice(0,tts.s+1).reduce((a,b)=>a+b,0)/all; zuMoveSet(Math.min(end-.002,ZU.f0+(now-ZU.t0)/1000*6.5*(tts.cfg.rate||1)/all)); }
@@ -2302,7 +2319,7 @@ function newsShow(i){ const b=newsBuild(), n=NEWS.length; nIdx=Math.max(0,Math.m
 /* 見本の地図：授業の本物の地図の上で、本物と同じ部品を動かす */
 function newsMap(box){ const d=document.createElement("div"); d.innerHTML=Object.values(packsById.chusei3.lessons[0]).filter(x=>typeof x==="string").join(""); const f=[...d.querySelectorAll(".jm,.viz")].find(x=>x.querySelector("svg")&&/モンゴル襲来/.test(x.textContent)&&!/系図/.test(x.textContent)); if(!f) return;
   const s=zuCopy(f).querySelector("svg"); s.setAttribute("viewBox","20 24 304 256"); s.setAttribute("preserveAspectRatio","xMidYMid meet"); s.removeAttribute("width"); s.removeAttribute("height"); s.removeAttribute("style"); s.querySelectorAll('[style*="dasharray"],[stroke-dasharray],[marker-end]').forEach(x=>{ x.style.display="none"; });
-  box.innerHTML=""; box.appendChild(s); const g=zuEl("g",{class:"zu-mv"},s), c=document.createElement("div"); c.className="n-cap"; box.appendChild(c); const R="#e8694c";
+  box.innerHTML=""; box.appendChild(s); const g=zuEl("g",{class:"zu-mv"},s); s.querySelectorAll(":scope>text").forEach(t=>s.appendChild(t)); const c=document.createElement("div"); c.className="n-cap"; box.appendChild(c); const R="#e8694c";
   const S=[["1274年、元の軍が、対馬と壱岐をおそう。",3400,["go","M86,40 C112,64 126,92 142,126",R,13],["boom",149,138,{t:900}],["go","M152,146 C162,175 176,196 190,210",R,13,{t:1000}],["boom",194,214,{t:1900}]],["博多湾に上陸した。",2300,["go","M198,217 C216,224 232,229 248,234",R,13],["boom",252,226,{t:900,big:1}]],["つぎにそなえて、石の壁を築く。",3000,0,["wall","M240,246 C252,247 266,244 288,231",{stay:1}]],["1281年、こんどは上陸できない。",3000,["go","M86,40 C126,86 146,150 188,206 C204,216 216,221 230,226",R,14],["boom",238,230,{t:1100}]],["そこへ、暴風雨が来た。",3400,0,["storm",205,200]]];
   let k=-1, own=[], t0=0, end=0; const run=()=>{ const now=performance.now(); if(now>=end){ k=(k+1)%S.length; const x=S[k]; if(k===0||x[2]===0) own.forEach(q=>q.e.classList.remove("on")); if(k===0) [...g.children].forEach(q=>q.classList.remove("on")); c.innerHTML=`<span class="on">${x[0]}</span>`; t0=now; end=now+x[1];
       own=(x[2]===0?[]:own.filter(q=>q.g&&k===1)).concat(x.slice(2).filter(Boolean).map(a=>{ const o=typeof a[a.length-1]==="object"?a[a.length-1]:{}, v=a.slice(1).filter(y=>typeof y!=="object"); return {e:zuPart(a[0],v,o,g,g,g),t:o.t||60,g:1}; })); }
@@ -2765,6 +2782,7 @@ window.an3Debug=A3;
    pack_out.py が先頭の t を <meta name="app-changes"> に入れる → 古い版のアプリは「新しい版があります」と一緒にそれを出す。
    新しい版を開いたら、まだ見ていない更新を見出しの下に出す（×で消す。見たものは localStorage の nihonshi_changes_seen に記録）。 */
 /*CHANGES-BEGIN*/const APP_CHANGES=[
+ {id:"2026-12-26-7", d:"12月26日", t:["直した：iPad・iPhoneで、図の字が箱からずれる・重なる・切れる所","直した：授業から用語や別の授業へ飛んだ時、飛んだ先が画面に出ない所"]},
  {id:"2026-12-26-6", d:"12月26日", t:["新しい機能の説明（設定の「新しい機能を見る」でいつでも見られる）"]},
  {id:"2026-12-26-5", d:"12月26日", t:["動く地図を7枚足した：白村江の戦い・そのあとの守り（古代②）、都の移り変わり（古代③）、長岡京・蝦夷との戦い（古代④）、平泉（中世①）、モンゴル襲来（中世③）"]},
  {id:"2026-12-26-4", d:"12月26日", t:["図が、話に合わせて動く（読み上げ中）","動く地図「4〜5世紀の朝鮮半島と倭」（古代①）","横画面の、右に出る表の形（縦に積む）","iPadで、上の時計に図がかくれる所"]},
