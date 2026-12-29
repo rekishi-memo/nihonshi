@@ -56,6 +56,7 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23C9A663' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat:no-repeat;background-position:right 12px center;}
   #packSel{flex:1;}
+  #temaNav.hidden,#lessonNav.tema1{display:none;} #temaNav .cno{font-family:var(--gothic);font-size:11px;font-weight:500;}
   .ghost{font-family:var(--gothic);font-size:12px;color:var(--ash);padding:9px 12px;border:1px solid var(--line);
     background:transparent;border-radius:10px;cursor:pointer;white-space:nowrap;}
   .ghost:active{background:var(--line-soft);}
@@ -620,10 +621,6 @@
   #updBar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10001;padding:11px 18px;border-radius:24px;border:1px solid var(--gold);background:#141c30;color:var(--ivory);font-family:inherit;font-size:13px;width:max-content;max-width:calc(100vw - 32px);line-height:1.5;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.55);cursor:pointer;}
   #updBar b{color:var(--gold);margin-left:4px;}
   #updBar .upd-chg{display:block;font-size:12px;color:var(--ivory-dim);margin-top:3px;}
-  /* 更新のたびに出るお知らせ */
-  #chgPop{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,10,20,.72);} #chgPop .cp-card{position:relative;width:min(440px,100%);max-height:82vh;display:flex;flex-direction:column;background:var(--bg-2);border:1px solid var(--gold-deep);border-radius:18px;padding:20px 20px 16px;box-shadow:0 18px 50px rgba(0,0,0,.6);}
-  #chgPop h3{font-family:var(--mincho);font-size:20px;line-height:1.5;color:var(--gold-bright);margin:0 40px 10px 0;} #chgPop h3 small{display:block;font-family:var(--gothic);font-size:12.5px;font-weight:400;color:var(--ash);} #chgPop .cp-b{overflow:auto;min-height:0;} #chgPop ul{margin:0;padding:0 0 0 1.2em;} #chgPop li{font-size:14.5px;line-height:1.7;color:var(--ivory);margin-bottom:6px;} #chgPop p{font-family:var(--mincho);font-size:15px;font-weight:700;color:var(--gold);margin:12px 0 3px;} #chgPop p:first-child{margin-top:0;}
-  #chgPop .cp-x{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;background:none;color:var(--ash);font-size:18px;cursor:pointer;} #chgPop .cp-f{display:flex;gap:10px;margin-top:14px;} #chgPop .cp-f button{flex:1;font-family:var(--gothic);font-weight:700;font-size:14.5px;padding:12px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card-2);color:var(--ivory-dim);cursor:pointer;} #chgPop .cp-f .cp-ok{background:var(--gold);border-color:var(--gold);color:#1a140a;}
   #chgNote{position:relative;margin:2px 0 14px;padding:9px 36px 9px 12px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;line-height:1.6;color:var(--ivory-dim);}
   #chgNote[hidden]{display:none;}
   #chgNote p+p{margin-top:4px;}
@@ -864,6 +861,21 @@
 #newsPill{position:fixed;z-index:61;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));display:flex;border-radius:22px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.5);} #newsPill[hidden]{display:none;} #newsPill button{border:0;background:var(--gold);color:#1a140a;font-family:var(--gothic);font-weight:700;font-size:13.5px;padding:12px 6px 12px 16px;cursor:pointer;} #newsPill button+button{padding:12px 15px 12px 9px;font-size:16px;}
 @media (prefers-reduced-motion:reduce){ #news *{animation:none !important;transition:none !important;} #news .n-sy div{opacity:1;} #news .n-yomi span,#news .n-cap span{color:#ffe9a8;} }
 /* 動画の絵は、横長のまま全部見せる（切らない） */ #news .n-demo.n-vid,#news .two .n-demo.n-vid{height:auto;max-height:54vh;aspect-ratio:16/9;margin-left:auto;margin-right:auto;}
+/* 12-29 今までの総まとめ */
+#news .n-off{margin-top:6px;} #news .n-cover{height:auto!important;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 14px 16px;text-align:center;background:radial-gradient(120% 90% at 50% 0,#26345c,#0f1626 72%);border-color:var(--gold-deep);}
+#news .n-cover>b{font-family:var(--mincho);font-weight:800;font-size:34px;line-height:1.2;letter-spacing:.18em;margin-right:-.18em;color:var(--gold-bright);} #news .n-cover>span{font-family:var(--mincho);font-weight:700;font-size:15.5px;line-height:1.7;color:var(--ivory);}
+#news .n-num{display:grid;grid-template-columns:repeat(4,auto);gap:4px 16px;margin-top:6px;} #news .n-num div{animation:nUp .6s ease both;} #news .n-num div:nth-child(2){animation-delay:.12s;} #news .n-num div:nth-child(3){animation-delay:.24s;} #news .n-num div:nth-child(4){animation-delay:.36s;} #news .n-num small{display:block;font-size:11px;color:var(--ash);} #news .n-num b{font-family:var(--mincho);font-size:21px;color:#ffe9a8;} #news .n-num i{font-style:normal;font-size:11px;color:var(--ivory-dim);margin-left:2px;} @keyframes nUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+#news .n-ch,#news .n-gin,#news .n-qz{height:auto;display:flex;flex-direction:column;gap:7px;padding:14px 14px 15px;} #news .n-ch small,#news .n-qz small{font-family:var(--gothic);font-size:13px;font-weight:700;color:var(--gold-bright);margin-bottom:2px;}
+#news .n-ch div{position:relative;font-size:14px;line-height:1.5;font-weight:700;color:var(--ivory);background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:6px 12px 6px 30px;opacity:0;animation:nStep 10s ease infinite;} #news .n-ch div::before{content:"↓";position:absolute;left:11px;top:6px;color:var(--gold);font-weight:400;} #news .n-ch div:nth-of-type(1)::before{content:"●";font-size:9px;top:10px;} #news .n-ch div:last-child{border-color:var(--gold);color:#ffe9a8;}
+#news .n-ch div:nth-of-type(2),#news .n-gin>div:nth-child(2){animation-delay:.9s;} #news .n-ch div:nth-of-type(3),#news .n-gin>div:nth-child(3){animation-delay:1.8s;} #news .n-ch div:nth-of-type(4),#news .n-gin>div:nth-child(4){animation-delay:2.7s;} #news .n-ch div:nth-of-type(5){animation-delay:3.6s;} @keyframes nStep{0%{opacity:0;transform:translateY(8px);}4%,62%{opacity:1;transform:none;}66%,100%{opacity:0;}}
+#news .n-era{display:grid;gap:7px;margin:2px 0 8px;} #news .n-era>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px;} #news .n-era b{font-family:var(--mincho);font-size:14.5px;color:var(--gold-bright);width:38px;} #news .n-era button{font-family:var(--gothic);font-size:16px;line-height:1;color:var(--ivory);background:var(--card-2);border:1px solid var(--line);border-radius:9px;min-width:30px;height:34px;padding:0 5px;cursor:pointer;}
+#news .n-tm{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px;} #news .n-tm div{font-family:var(--mincho);font-weight:700;font-size:15px;line-height:1.45;color:var(--ivory);background:var(--card-2);border:1px solid var(--line);border-radius:11px;padding:8px 11px;animation:nLit 9s linear infinite;} #news .n-tm small{display:block;font-family:var(--gothic);font-size:11px;font-weight:500;opacity:.75;} #news .n-tm div:nth-child(2){animation-delay:1.5s;} #news .n-tm div:nth-child(3){animation-delay:3s;} #news .n-tm div:nth-child(4){animation-delay:4.5s;} #news .n-tm div:nth-child(5){animation-delay:6s;} #news .n-tm div:nth-child(6){animation-delay:7.5s;} @keyframes nLit{0%{background:var(--card-2);color:var(--ivory);}2%,15%{background:var(--gold);color:#1a140a;}18%,100%{background:var(--card-2);color:var(--ivory);}}
+#news .n-gin>div{display:flex;align-items:center;gap:11px;opacity:0;animation:nStep 10s ease infinite;} #news .n-gin i{flex:0 0 46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--mincho);font-weight:700;font-size:14px;color:#1a140a;background:var(--gold);} #news .n-gin span{font-size:14px;line-height:1.55;color:var(--ivory);}
+#news .n-fs{height:auto;padding:12px 15px;} #news .n-fs .nt{margin:0;font-size:13px;line-height:1.55;}
+#news .n-qq{font-family:var(--mincho);font-weight:700;font-size:16.5px;line-height:1.65;color:var(--ivory);} #news .n-qa{font-family:var(--mincho);font-weight:800;font-size:22px;color:#ffe9a8;opacity:0;animation:nAns 8s ease infinite;} #news .n-qe{font-size:13px;line-height:1.6;color:var(--ivory-dim);opacity:0;animation:nAns 8s ease .5s infinite;} @keyframes nAns{0%,24%{opacity:0;transform:translateY(6px);}30%,94%{opacity:1;transform:none;}100%{opacity:0;}}
+@media (min-width:700px) and (min-height:501px){ #news .n-ch div,#news .n-gin span{font-size:16.5px;} #news .n-cover>b{font-size:46px;} #news .n-cover>span{font-size:19px;} #news .n-num b{font-size:28px;} #news .n-tm div{font-size:18px;} #news .n-fs .nt{font-size:15.5px;} #news .n-qq{font-size:20px;} #news .n-qa{font-size:27px;} #news .n-qe{font-size:15px;} #news .n-era button{min-width:33px;height:38px;font-size:17.5px;padding:0 3px;} }
+@media (orientation:landscape){ #news .two .n-ch,#news .two .n-gin,#news .two .n-fs,#news .two .n-tm,#news .two .n-qz,#news .two .n-cover{height:auto;} }
+@media (prefers-reduced-motion:reduce){ #news .n-ch div,#news .n-gin>div,#news .n-qa,#news .n-qe{opacity:1;} }
 /*NEWS-END*/
 /*DZCSS-BEGIN*/
 .dz-box{margin:14px 0 18px}
@@ -904,6 +916,7 @@
   <div id="chgNote" hidden></div>
 
   <nav class="sectabs" id="secTabs" role="tablist"></nav>
+  <div class="lesson-nav hidden" id="temaNav"></div>
   <div id="backBar" class="hidden"><button id="backBtn">← もとの授業にもどる</button><button id="backX" aria-label="このボタンを消す" title="このボタンを消す">×</button></div>
 
   <!-- LESSON -->
@@ -118196,17 +118209,26 @@ function exitToday(){ if(!today) return; today=false; document.getElementById("q
 function qItem(i){ const it=queue[i]; if(today){ const p=packsById[it.p]; return {p:p,q:p.quiz.find(d=>d.id===it.id)}; }
   return {p:cur(),q:cur().quiz.find(d=>d.id===it)}; }
 /* セットを切りかえる（授業の「次へ」・一問一答から授業へ）。li は開く授業（"last"＝最後） */
-async function goPack(id,li){ activeId=id; await sSet(ACT_KEY,id); document.getElementById("packSel").value=id;
+async function goPack(id,li){ activeId=id; await sSet(ACT_KEY,id); document.getElementById("packSel").value=selVal(id);
   unitFilter=""; curTag=""; const n=packsById[id].lessons.length; lIdx=(li==="last")?Math.max(0,n-1):(li||0); renderActivePack(); }
 function nextPackId(dir){ let i=packOrder.indexOf(activeId)+dir; while(i>=0&&i<packOrder.length){ if(packsById[packOrder[i]].lessons.length) return packOrder[i]; i+=dir; } return null; }
 function isWeak(id){ const r=rec(id); return r.last==="×"||r.w>r.c; }
 
 /* ---- chrome ---- */
-function buildPackSel(){
+/* テーマ史は1つのまとまり。中の授業＝それぞれのテーマ（セットの id と記録は、もとのまま） */
+const TEMA=[["theme_zaisei","税制"],["theme_tochi","土地"],["theme_kahei","貨幣"],["theme_shogyo","商業"],["theme_gaiko","外交（中国・朝鮮）"],["theme_obei","外交（欧米）"],["theme_shukyo","宗教"],["theme_hosei","法制"],["theme_bijutsu","美術・建築"],["theme_kotsu","交通・通信"],["theme_josei","女性"],["theme_ainu","アイヌ"],["theme_ryukyu","琉球・沖縄"],["theme_saigai","災害・飢饉"],["theme_naikaku","内閣"],["theme_iseisha","為政者の表"]];
+const temaNo=id=>TEMA.findIndex(x=>x[0]===id);
+const selVal=id=>temaNo(id)>=0?"theme":id;
+const packName=id=>temaNo(id)>=0?TEMA[temaNo(id)][1]:packsById[id].title.replace(/（.*$/,"").replace("テーマ史：","");
+function temaSort(){ const T=TEMA.map(x=>x[0]).filter(x=>packsById[x]), i=packOrder.findIndex(x=>x==="seiri"||temaNo(x)>=0); if(i<0) return; const z=packOrder.filter(x=>x!=="seiri"&&temaNo(x)<0), h=packOrder.slice(0,i).length; packOrder=[...z.slice(0,h),...T,...(packsById.seiri?["seiri"]:[]),...z.slice(h)]; }
+function temaNav(){ const n=document.getElementById("temaNav"), k=temaNo(activeId); n.classList.toggle("hidden",k<0); document.getElementById("lessonNav").classList.toggle("tema1",k>=0&&cur().lessons.length<2); if(k<0) return;
+  n.innerHTML=TEMA.map((x,i)=>packsById[x[0]]?`<button class="chip" data-p="${x[0]}" aria-current="${i===k}"><span class="cno">授業${i+1}</span>${x[1]}</button>`:"").join("");
+  const c=n.querySelector('[aria-current="true"]'); if(c) n.scrollLeft=c.offsetLeft-n.offsetLeft-(n.clientWidth-c.offsetWidth)/2; }
+function buildPackSel(){ temaSort();
   const s=document.getElementById("packSel"); s.innerHTML="";
-  packOrder.forEach(id=>{const p=packsById[id];const o=document.createElement("option");o.value=id;
-    o.textContent=p.title+(p.lessons.length||p.quiz.length?"":"（準備中）");s.appendChild(o);});
-  s.value=activeId;
+  packOrder.forEach(id=>{const p=packsById[id];if(temaNo(id)>=0&&id!==packOrder.find(x=>temaNo(x)>=0)) return;const o=document.createElement("option");o.value=selVal(id);if(temaNo(id)>=0){o.textContent="テーマ史";s.appendChild(o);return;}
+    o.textContent=p.title.replace("テーマ史：","")+(p.lessons.length||p.quiz.length?"":"（準備中）");s.appendChild(o);});
+  s.value=selVal(activeId);
 }
 function buildSecTabs(){
   const n=document.getElementById("secTabs"); n.innerHTML="";
@@ -118232,7 +118254,7 @@ function toast(msg){ const t=document.getElementById("toast");t.textContent=msg;
 /* ---- render: header ---- */
 function renderHeader(){
   const p=cur();
-  document.getElementById("appSub").textContent=p.title;
+  document.getElementById("appSub").textContent=p.title; temaNav(); if(temaNo(p.id)>=0) try{ localStorage.setItem("nihonshi_tema",p.id); }catch(e){}
   document.getElementById("rangeText").textContent=p.range||"準備中";
 }
 
@@ -118260,7 +118282,7 @@ function toLessonTop(){ const n=document.getElementById("lessonNav"); window.scr
 function showLesson(i){
   ttsStop();
   const p=cur(); lIdx=Math.max(0,Math.min(i,p.lessons.length-1)); const l=p.lessons[lIdx];
-  document.getElementById("lEyebrow").textContent="授業 "+(l.no||(lIdx+1));
+  document.getElementById("lEyebrow").textContent=temaNo(p.id)>=0?"テーマ史 授業"+(temaNo(p.id)+1)+(p.lessons.length>1?" − "+(lIdx+1):""):"授業 "+(l.no||(lIdx+1));
   document.getElementById("lTitle").textContent=l.title||"";
   document.getElementById("lTheme").textContent=l.theme||"";
   document.getElementById("lTheme").style.display=l.theme?"block":"none";
@@ -118275,8 +118297,8 @@ function showLesson(i){
   document.getElementById("lExam").innerHTML=l.exam?`<div class="exam-crux"><span class="xc-label">🎯 入試の急所</span>${l.exam}</div>`:"";
   document.querySelectorAll("#lessonNav .chip").forEach((c,idx)=>{c.setAttribute("aria-current",idx===lIdx?"true":"false");if(idx===lIdx){const nv=c.parentNode,cr=c.getBoundingClientRect(),nr=nv.getBoundingClientRect();nv.scrollTo({left:nv.scrollLeft+cr.left-nr.left-(nv.clientWidth-cr.width)/2,behavior:"smooth"});}});
   const bp=document.getElementById("lPrev"), bn=document.getElementById("lNext"), pv=nextPackId(-1), nx=nextPackId(1);
-  if(lIdx>0){bp.disabled=false;bp.textContent="← 前の授業";} else if(pv){bp.disabled=false;bp.textContent="← 前："+packsById[pv].title.replace(/（.*$/,"");} else {bp.disabled=true;bp.textContent="← 前の授業";}
-  if(lIdx<p.lessons.length-1){bn.disabled=false;bn.textContent="次の授業 →";} else if(nx){bn.disabled=false;bn.textContent="次："+packsById[nx].title.replace(/（.*$/,"")+"へ →";} else {bn.disabled=true;bn.textContent="次の授業 →";}
+  if(lIdx>0){bp.disabled=false;bp.textContent="← 前の授業";} else if(pv){bp.disabled=false;bp.textContent="← 前："+packName(pv);} else {bp.disabled=true;bp.textContent="← 前の授業";}
+  if(lIdx<p.lessons.length-1){bn.disabled=false;bn.textContent="次の授業 →";} else if(nx){bn.disabled=false;bn.textContent="次："+packName(nx)+"へ →";} else {bn.disabled=true;bn.textContent="次の授業 →";}
   const cb=document.getElementById("lConfirm");
   if(l.unitLink){cb.style.display="block";cb.textContent=`この範囲（${l.unitLink}）を問題で確認 →`;cb.onclick=()=>{unitFilter=l.unitLink;document.getElementById("unitSel").value=l.unitLink;setMode("all");switchSec("quiz");startRun();};}
   else cb.style.display="none";
@@ -118649,7 +118671,8 @@ async function delPack(){
 }
 
 /* ---- events ---- */
-document.getElementById("packSel").addEventListener("change",async e=>{backStack=[];showBack();exitToday();activeId=e.target.value;await sSet(ACT_KEY,activeId);lIdx=0;unitFilter="";setMode("all");curTag="";document.getElementById("unitSel").value="";renderActivePack();});
+document.getElementById("temaNav").addEventListener("click",async e=>{ const b=e.target.closest(".chip"); if(!b||b.dataset.p===activeId) return; ttsStop(); backStack=[]; showBack(); exitToday(); setMode("all"); await goPack(b.dataset.p,0); });
+document.getElementById("packSel").addEventListener("change",async e=>{backStack=[];showBack();exitToday();activeId=e.target.value;if(activeId==="theme"){let t=null;try{t=localStorage.getItem("nihonshi_tema");}catch(x){}activeId=t&&packsById[t]?t:packOrder.find(x=>temaNo(x)>=0);}await sSet(ACT_KEY,activeId);lIdx=0;unitFilter="";setMode("all");curTag="";document.getElementById("unitSel").value="";renderActivePack();});
 document.querySelectorAll(".modes button").forEach(b=>b.addEventListener("click",()=>{setMode(b.dataset.mode);startRun();}));
 document.getElementById("unitSel").addEventListener("change",e=>{unitFilter=e.target.value;startRun();});
 document.getElementById("shuffleBtn").addEventListener("click",e=>{doShuffle=!doShuffle;e.currentTarget.setAttribute("aria-pressed",String(doShuffle));e.currentTarget.style.opacity=doShuffle?"1":".5";startRun();});
@@ -119583,29 +119606,39 @@ document.getElementById("gHide").addEventListener("click",()=>{ try{localStorage
 /*NEWS-BEGIN*/
 /* 大きな更新のお知らせ：前から使っている人に、1回だけ大きく出す（使い方と同じ形）。はじめて使う人には、使い方の方を出す。設定からいつでも見られる。
    つぎに大きな更新をした時は、NEWS_ID と NEWS を書きかえる。小さな更新は APP_CHANGES だけ。 */
-const NEWS_ID="2026-12-26", NEWS_KEY="nihonshi_news_seen", nKyu=[["kodai","古代①"],["kodai2","古代②"],["kodai3","古代③"],["kodai4","古代④"],["kodai5","古代⑤"],["chusei","中世①"],["chusei2","中世②"],["chusei3","中世③"],["chusei4","中世④"],["chusei5","中世⑤"],["chusei6","中世⑥"]];
+const NEWS_ID="2026-12-29-3", NEWS_KEY="nihonshi_news_seen", NEWS_DAY="12月29日";
 const nBar=n=>Array.from({length:n},()=>"<i></i>").join("");
+/* 開くたびに出るお知らせ。その日の分ではなく「今までの全部のまとめ」。出し直す時は NEWS_ID を変える。［見本の絵, 題, 文, 札］ */
+const NERA=[["古代",["kodai","kodai2","kodai3","kodai4","kodai5"]],["中世",["chusei","chusei2","chusei3","chusei4","chusei5","chusei6"]],["近世",["kinsei","kinsei2","kinsei3","kinsei4","kinsei5","kinsei6","kinsei7","kinsei9","kinsei8","kinsei10"]],["近代",["bakumatsu","kindai","rikken","nichiro","sangyo","taisho","kyoko","gunbu","taisen"]],["現代",["gendai","gendai2","gendai3","gendai4"]]];
+const NTEMA=[["theme_zaisei","税制"],["theme_tochi","土地"],["theme_kahei","貨幣"],["theme_shogyo","商業"],["theme_gaiko","外交（中国・朝鮮）"],["theme_obei","外交（欧米）"]];
+const nMaru="①②③④⑤⑥⑦⑧⑨⑩";
 const NEWS=[
- ["","大きく、新しくなりました",`<p>授業の見せ方と聞き方を、作りかえました。気になる所を押すと、その説明へ飛びます。</p>`],
- [`<div class="n-demo n-map"></div>`,"図が、話に合わせて動く",`<p>読み上げを始めると、<b>いま話している所が、図の中で動きます</b>。軍の進む道、国の広がり、都のうつりかわり。止めると、図も止まります。</p><p class="n-s">動く地図は、いま32枚（古代①〜⑤と中世①〜⑥）。ほかの図は、いま読んだ言葉が1つだけ光ります。</p><button class="n-try" data-go="chusei3,0,1274年">▶ モンゴル襲来で見てみる</button>`],
- [`<div class="n-demo n-dev"><div class="n-ph t"><div class="n-fg"><b></b><b></b><b></b></div><div class="n-ln">${nBar(12)}</div></div><div class="n-ph y"><div class="n-fg"><b></b><b></b><b></b></div><div class="n-ln">${nBar(12)}</div></div></div>`,"図を見ながら、聞ける",`<p>図の話をしている間、<b>図が画面に残ります</b>。たて画面は上、横画面は右。横長の表は、読みやすいように縦に積んで出します。</p><p class="n-s">じゃまな時は、図の角の「しまう」。</p><button class="n-try" data-go="kodai,3,最後の武は">▶ 倭の五王の表で見てみる</button>`],
- [`<div class="n-demo n-koe"><div class="n-wav">${Array.from({length:17},(_,i)=>`<i style="animation-delay:-${(i*37%90)/100}s;animation-duration:${.55+(i*29%50)/100}s"></i>`).join("")}</div><div class="n-yomi"><span>読んでいる行が光って、</span><br><span>画面も自動で進む。</span><br><span>聞くだけで、次の授業へ。</span></div></div>`,"授業を、キャラクターの声で",`<p>古代①〜中世⑥の全部の授業に、<b>冥鳴ひまりの声</b>を入れました。「自動で次へ」をオンにすると、次の授業まで続けて読みます。</p><p class="n-s">前に読んだ授業を開くと、「続きから読む」も出ます。</p><button class="n-try" data-koe="14">▶ 声を聞いてみる</button><button class="n-try" data-set="1">声をえらぶ</button>`],
- [`<div class="n-demo n-vid" data-vid="1"><img src="video/hogen_y.jpg" alt="" onerror="this.style.display='none'"></div>`,"授業のとちゅうで、動画",`<p>授業の中の<b>「動画で見る」</b>を押すと、その場で動画が始まります。最後に、確認問題。</p><p class="n-s">いまは8本。新しいのは「敵の中に、お父さんがいる（保元の乱・平治の乱）」。</p><button class="n-try" data-vid="1">▶ この動画の所へ行く</button>`],
- [`<div class="n-demo n-sy"><div class="n-q"><small>原文</small>遊びをせんとや生れけむ、戯れせんとや生れけん</div><div class="n-i"><small>訳</small>遊ぶために、生まれてきたのだろうか。たわむれるために、生まれてきたのだろうか。</div><div class="n-p">今様＝そのころの流行歌</div></div>`,"史料を、原文と訳で",`<p>授業に出てくる史料の名前を押すと、用語へ飛んで、<b>原文・訳・ポイント</b>が読めます。授業の中の史料は、読み上げでも聞けます。</p><button class="n-try" data-sy="chusei,梁塵秘抄">『梁塵秘抄』を見てみる</button>`],
- ["","古代①〜中世⑥が、新しく",`<p><b>授業</b>は、文をはじめから書き直して、地図と図を足しました。<b>一問一答</b>は、画面と解説を新しくして、過去問で答えになった回数を★で出します。<b>穴埋め・用語・人物・語呂</b>も新しくなりました。</p><p>押すと、そのセットへ行きます。</p><div class="n-set">${nKyu.map(x=>`<button data-pack="${x[0]}">${x[1]}</button>`).join("")}</div><p class="n-s">近世から後ろも、順に新しくしていきます。</p>`]];
+ [`<div class="n-demo n-cover"><b>日本史</b><span>これまでのアップデート、<br>全部まとめて。</span><div class="n-num"></div></div>`,"新しくなりました",`<p>気になる所を押すと、その説明へ飛びます。</p>`,NEWS_DAY],
+ [`<div class="n-demo n-ch"><small>なんで、物の値段が上がったの？</small><div>小判の中の金を、へらした</div><div>小判の数が、ふえた</div><div>でも、町の米はふえていない</div><div>同じ米を、多いお金で取りあう</div><div>だから、値段が上がった</div></div>`,"古代から現代まで、全部書き直した",`<p>暗記の文ではなく、<b>「なんで、そうなったのか」がつながる話</b>に。はじめての人でも、頭から読めばわかるように書いています。</p><div class="n-era">${NERA.map(([t,a])=>`<div><b>${t}</b>${a.map((x,i)=>`<button data-pack="${x}">${nMaru[i]}</button>`).join("")}</div>`).join("")}</div>`,"授業"],
+ [`<div class="n-demo n-tm">${NTEMA.map((x,i)=>`<div><small>授業${i+1}</small>${x[1]}</div>`).join("")}</div>`,"テーマ史が、1つのまとまりに",`<p>1つのテーマを、<b>1本の授業で、はじめから終わりまで</b>。税制だけ、土地だけを、通して覚えられます。</p><div class="n-set">${NTEMA.map((x,i)=>`<button data-pack="${x[0]}">${i+1} ${x[1]}</button>`).join("")}</div><p class="n-s">のこりのテーマも、順に1本へまとめていきます。</p>`,"テーマ史"],
+ [`<div class="n-demo n-gin"><div><i>士族</i><span>「国の借用証（金禄公債証書）、もらったけど…」</span></div><div><i>銀行</i><span>みんなの証書を集めて、政府にあずける</span></div><div><i>政府</i><span>「では、お札を出していい」</span></div><div><i>銀行</i><span>お札を貸して、利子でもうける</span></div></div>`,"国立銀行と金禄公債が、わかる",`<p>そもそも、何だったのか。なんで、それで銀行がつくれるのか。なんで、政府はやめたのか。<b>1歩ずつ</b>、順番に話します。</p><button class="n-try" data-see="theme_kahei,0,お金のかわりに">この話を読む</button>`,"わかりにくい所"],
+ [`<div class="n-demo n-fs"></div>`,"付箋を、入試で使う形に",`<p>授業のいちばん下の付箋は、<b>年・人・相手・用語</b>だけ。そのまま書いて、教科書に貼れます。まちがえやすい組は、⇔でならべています。</p><button class="n-try" data-see="theme_kahei,0,小判の改鋳（">この付箋を見る</button><p class="n-s">古代①〜近世⑦・近世⑨・テーマ史1〜6。ほかも、順に直しています。</p>`,"付箋"],
+ [`<div class="n-demo n-map"></div>`,"図が、話に合わせて動く",`<p>読み上げを始めると、<b>いま話している所が、図の中で動きます</b>。軍の進む道、国の広がり、都のうつりかわり。止めると、図も止まります。</p><button class="n-try" data-go="chusei3,0,1274年">▶ モンゴル襲来で見てみる</button>`,"図"],
+ [`<div class="n-demo n-dev"><div class="n-ph t"><div class="n-fg"><b></b><b></b><b></b></div><div class="n-ln">${nBar(12)}</div></div><div class="n-ph y"><div class="n-fg"><b></b><b></b><b></b></div><div class="n-ln">${nBar(12)}</div></div></div>`,"図を見ながら、聞ける",`<p>図の話をしている間、<b>図が画面に残ります</b>。たて画面は上、横画面は右。iPadとパソコンでは、字も図も大きく出ます。</p><button class="n-try" data-go="kodai,3,最後の武は">▶ 倭の五王の表で見てみる</button>`,"図"],
+ [`<div class="n-demo n-koe"><div class="n-wav">${Array.from({length:17},(_,i)=>`<i style="animation-delay:-${(i*37%90)/100}s;animation-duration:${.55+(i*29%50)/100}s"></i>`).join("")}</div><div class="n-yomi"><span>読んでいる行が光って、</span><br><span>画面も自動で進む。</span><br><span>聞くだけで、次の授業へ。</span></div></div>`,"授業を、声で聞ける",`<p>「自動で次へ」をオンにすると、次の授業まで続けて読みます。前に読んだ授業では「続きから読む」も出ます。</p><button class="n-try" data-koe="14">▶ 声を聞いてみる</button><button class="n-try" data-set="1">声をえらぶ</button><p class="n-s">書き直した授業のキャラクターの声は、いま作っています。できるまでは、端末の声で読みます。</p>`,"声"],
+ [`<div class="n-demo n-vid" data-vid="1"><img src="video/hogen_y.jpg" alt="" onerror="this.style.display='none'"></div>`,"授業のとちゅうで、動画",`<p>授業の中の<b>「動画で見る」</b>を押すと、その場で始まります。最後に、確認問題。</p><button class="n-try" data-vid="1">▶ 「敵の中に、お父さんがいる（保元の乱・平治の乱）」の所へ</button>`,"動画"],
+ [`<div class="n-demo n-sy"><div class="n-q"><small>原文</small>遊びをせんとや生れけむ、戯れせんとや生れけん</div><div class="n-i"><small>訳</small>遊ぶために、生まれてきたのだろうか。たわむれるために、生まれてきたのだろうか。</div><div class="n-p">今様＝そのころの流行歌</div></div>`,"史料は、原文と訳をならべて",`<p>授業に出てくる史料には、<b>すぐ下に訳</b>。史料の名前を押すと、用語へ飛んで、ポイントも読めます。</p><button class="n-try" data-sy="chusei,梁塵秘抄">『梁塵秘抄』を見てみる</button>`,"史料"],
+ [`<div class="n-demo n-qz"><small>一問一答</small><div class="n-qq">ためた銭を国に納めた人に、位をあたえる、711年の法令は？</div><div class="n-qa">蓄銭叙位令</div><div class="n-qe">ためるほど得になったので、かえって銭がしまいこまれた。</div></div>`,"問題も、授業に合わせて",`<p>一問一答・穴埋め・論述・用語・語呂・人物を、新しい授業に合わせました。<b>過去問で答えになった回数</b>と、書きまちがえやすい字も出ます。</p><button class="n-try" data-q="1">一問一答をひらく</button>`,"問題"]];
 let nIdx=0, nTm=0, nKoe=null;
 function newsWait(){ try{ return !!window.OLD_USER&&localStorage.getItem(NEWS_KEY)!==NEWS_ID; }catch(e){ return false; } }
 function newsBuild(){ let b=document.getElementById("news"); if(b) return b; b=document.createElement("div"); b.className="guide"; b.id="news"; b.setAttribute("role","dialog"); b.setAttribute("aria-modal","true"); b.setAttribute("aria-label","新しい機能");
   const li=`<div class="n-li">${NEWS.slice(1).map((x,i)=>`<button data-i="${i+1}"><i>${i+1}</i>${x[1]}</button>`).join("")}</div>`;
-  b.innerHTML=`<div class="g-card"><div class="g-head"><span class="g-step"></span><button class="g-x" aria-label="閉じる">✕</button></div><div class="g-body">${NEWS.map((x,i)=>`<section class="g-slide${x[0]?" two":""}">${x[0]}<div><h3><span class="n-new">NEW</span>${x[1]}</h3>${x[2]}${i?"":li}</div></section>`).join("")}</div><div class="g-foot"><div class="g-dots">${NEWS.map(()=>"<i></i>").join("")}</div><div class="g-nav"><button class="n-prev">← もどる</button><button class="g-next">次へ →</button></div></div></div>`;
+  b.innerHTML=`<div class="g-card"><div class="g-head"><span class="g-step"></span><button class="g-x" aria-label="閉じる">✕</button></div><div class="g-body">${NEWS.map((x,i)=>`<section class="g-slide${x[0]?" two":""}">${x[0]}<div><h3><span class="n-new">${x[3]||"NEW"}</span>${x[1]}</h3>${x[2]}${i?"":li}</div></section>`).join("")}</div><div class="g-foot"><div class="g-dots">${NEWS.map(()=>"<i></i>").join("")}</div><div class="g-nav"><button class="n-prev">← もどる</button><button class="g-next">次へ →</button></div><button class="g-hide n-off">次から開かない</button></div></div>`; nFill(b);
   document.body.appendChild(b); const p=document.createElement("div"); p.id="newsPill"; p.hidden=true; p.innerHTML=`<button>新しい機能のつづき →</button><button aria-label="消す">×</button>`; document.body.appendChild(p);
   p.firstChild.addEventListener("click",()=>{ if(tts.st==="play") ttsPause(); newsOpen(nIdx+1); }); p.lastChild.addEventListener("click",()=>{ p.hidden=true; });
   let x0=null; const B=b.querySelector(".g-body"); B.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; },{passive:true}); B.addEventListener("touchend",e=>{ if(x0==null) return; const d=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(d)>60) newsShow(nIdx+(d<0?1:-1)); },{passive:true});
   b.addEventListener("click",e=>{ const t=e.target.closest("button,.n-vid"); if(!t) return; const d=t.dataset;
-    if(t.classList.contains("g-x")) newsClose(); else if(t.classList.contains("n-prev")) newsShow(nIdx-1); else if(t.classList.contains("g-next")) nIdx>=NEWS.length-1?newsClose():newsShow(nIdx+1);
+    if(t.classList.contains("g-x")) newsClose(); else if(t.classList.contains("n-off")){ try{ localStorage.setItem(NEWS_KEY,NEWS_ID); }catch(x){} newsClose(); toast("設定の「新しい機能を見る」で、いつでも見られます"); } else if(t.classList.contains("n-prev")) newsShow(nIdx-1); else if(t.classList.contains("g-next")) nIdx>=NEWS.length-1?newsClose():newsShow(nIdx+1);
     else if(d.i) newsShow(+d.i); else if(d.koe) newsKoe(t,d.koe); else if(d.set){ newsClose(); stOpen(true); } else if(d.go) newsTry(d.go.split(","));
     else if(d.vid) newsLeave(async()=>{ await goPack("chusei",1); switchSec("lesson"); newsSee(document.querySelector('#lBody .dz-box[data-dz="hogen"]')); });
     else if(d.sy) newsLeave(()=>{ const [p,w]=d.sy.split(","), q=document.createElement("button"); q.className="sy-go"; q.dataset.p=p; q.dataset.t=w; q.hidden=true; document.body.appendChild(q); q.click(); q.remove(); });
+    else if(d.q) newsLeave(()=>switchSec("quiz"));
+    else if(d.see) newsLeave(async()=>{ const [p,l,w]=d.see.split(","); await goPack(p,+l); switchSec("lesson"); const T=e=>{ const c=e.cloneNode(true); c.querySelectorAll("rt").forEach(y=>y.remove()); return c.textContent; }; const el=[...document.querySelectorAll("#lBody p,#lBody .nt")].find(e=>T(e).includes(w)); if(el) jumpTo(el,true); });
     else if(d.pack) newsLeave(async()=>{ await goPack(d.pack,0); switchSec("lesson"); window.scrollTo(0,0); }); });
   return b; }
 const newsSee=e=>e&&window.scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-Math.min(140,innerHeight*.2)),behavior:"smooth"});
@@ -119627,7 +119660,11 @@ function newsMap(box){ const d=document.createElement("div"); d.innerHTML=Object
     own.forEach(q=>{ if(now-t0>q.t) q.e.classList.add("on"); }); };
   run(); nTm=setInterval(run,60); }
 function newsOpen(i){ newsBuild().classList.add("open"); document.getElementById("newsPill").hidden=true; document.body.style.overflow="hidden"; newsShow(i||0); }
-function newsClose(){ clearInterval(nTm); if(nKoe) nKoe.pause(); document.getElementById("news").classList.remove("open"); document.body.style.overflow=""; try{ localStorage.setItem(NEWS_KEY,NEWS_ID); }catch(e){} }
+function newsClose(){ clearInterval(nTm); if(nKoe) nKoe.pause(); document.getElementById("news").classList.remove("open"); document.body.style.overflow=""; }
+/* 表紙の数（いま入っている物を数える）と、付箋の見本（本物を写す） */
+function nFill(b){ const P=(typeof DEFAULT_PACKS!=="undefined"?DEFAULT_PACKS:[]); let l=0,q=0,f=0,y=0; P.forEach(p=>{ q+=(p.quiz||[]).length; (p.lessons||[]).forEach(x=>{ l++; const h=x.html||""; f+=(h.match(/class=["']nt[ "']/g)||[]).length; y+=(h.match(/class=["']siryo/g)||[]).length; }); });
+  b.querySelector(".n-num").innerHTML=[["授業",l,"本"],["一問一答",q.toLocaleString(),"問"],["付箋",f,"枚"],["史料",y,"本"]].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b><i>${x[2]}</i></div>`).join("");
+  const k=P.find(p=>p.id==="theme_kahei"), d=document.createElement("div"); if(k){ d.innerHTML=k.lessons[0].html; const n=[...d.querySelectorAll(".nt")].find(x=>/小判の改鋳/.test(x.textContent)); if(n) b.querySelector(".n-fs").appendChild(n); } }
 /*NEWS-END*/
 { let hide=null; try{ hide=localStorage.getItem(GUIDE_KEY); }catch(e){} if(newsWait()) newsOpen(0); else { if(!window.OLD_USER) try{ localStorage.setItem(NEWS_KEY,NEWS_ID); }catch(e){} if(hide!=="hide") guideOpen(0); } }
 
@@ -120105,7 +120142,6 @@ window.an3Debug=A3;
    APP_CHANGES に、版を出すたびに先頭へ1つ足す（id は日付。同じ日に2回なら "2026-12-15-2"）。t は変わった所の名前だけ。
    pack_out.py が先頭の t を <meta name="app-changes"> に入れる → 古い版のアプリは「新しい版があります」と一緒にそれを出す。
    開くたびに、まん中にお知らせを出す。「次から開かない」を押した更新（localStorage の nihonshi_changes_seen に id を記録）だけ出さない。次の更新では、また出る。 */
-/*MATOME-BEGIN*/const POP_ALL=[["授業", ["古代①から現代④まで、全部の授業を新しく書き直した。「なんで、そうなったのか」がつながる話に", "授業の中の史料に、訳を付けた", "読んだ所の「続きから読む」"]], ["テーマ史", ["税制・土地・貨幣・商業・外交（中国と朝鮮）・外交（欧米）を、1テーマ1授業に。はじめから終わりまで通して見られる", "国立銀行と金禄公債証書を、わかりやすく（貨幣）"]], ["付箋", ["古代①〜近世⑦・近世⑨とテーマ史を、入試で使う形にまとめ直した"]], ["図と動画", ["動く地図と、くらべてわかる図。読み上げに合わせて動く", "動画「保元の乱・平治の乱」「観応の擾乱」。授業の「動画で見る」から見られる"]], ["声", ["授業を声で聞ける。「自動で次へ」で、つづけて聞ける", "新しく書いた授業の声は、いま作っている。できるまでは、端末の声で読む"]], ["問題", ["一問一答・穴埋め・論述・用語・語呂・人物を、新しい授業に合わせて直した", "一問一答に、過去問に出た回数と、まちがえやすい字の注意"]], ["見やすさ", ["iPadとパソコンでは、字と図を大きく"]]];/*MATOME-END*/
 /*CHANGES-BEGIN*/const APP_CHANGES=[
  {id:"2026-12-29-2", d:"12月29日", t:["授業を新しく：近世⑧から現代④まで。文化史・開国・明治・大正・戦争・戦後を、「なんで、そうなったのか」から全部つなげて書き直した","テーマ史は「1テーマ＝1授業」に：税制・土地・貨幣・商業・外交（中国と朝鮮）・外交（欧米）。はじめから終わりまで、1本で通して見られる","付箋を全部書き直した：古代①〜近世⑦・近世⑨とテーマ史。年・人・相手・用語を、入試で使う形でまとめた","授業の中の史料に、全部、訳を付けた","お金の話を、いちばん初めから：元禄小判・米価安の諸色高・元文金銀・棄捐令・株仲間の解散","国立銀行と金禄公債証書を、わかりやすく（テーマ史：貨幣）。そもそも何だったのか、なぜ銀行の元手になったのか、なぜやめたのか","図を見直した：くらべてわかる図を足して、意味のうすい図は外した","新しい授業の声は、いま作っている。できるまでは、端末の声で読む"]},
  {id:"2026-12-28-5", d:"12月28日", t:["近世⑥⑦の授業","近世⑥⑦の一問一答・穴埋め・用語・人物・語呂","近世⑥⑦の読み上げの声","近世⑥⑦の図が、話に合わせて動く","近世④⑤の授業を、読みやすく書き直し"]},
@@ -120141,15 +120177,6 @@ window.an3Debug=A3;
 (function(){ "use strict";
   const KEY="nihonshi_changes_seen";
   function esc(x){ return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
-  function note(){ if(!APP_CHANGES.length||!window.OLD_USER) return; let off=null; try{ off=localStorage.getItem(KEY); }catch(e){} const c=APP_CHANGES[0]; if(off===c.id) return;
-    if(document.querySelector(".guide.open")){ document.addEventListener("click",function f(){ setTimeout(()=>{ if(!document.querySelector(".guide.open")){ document.removeEventListener("click",f); note(); } },300); }); return; }
-    const f0=document.activeElement;
-    const li=x=>"<p>"+esc(x[0])+"</p><ul>"+x[1].map(y=>"<li>"+esc(y)+"</li>").join("")+"</ul>", b=document.createElement("div"); b.id="chgPop"; b.setAttribute("role","dialog"); b.setAttribute("aria-modal","true"); b.setAttribute("aria-label","更新のお知らせ");
-    b.innerHTML="<div class='cp-card'><button type='button' class='cp-x' aria-label='閉じる'>✕</button><h3>アップデートしました<small>これまでのまとめ（"+esc(c.d)+"まで）</small></h3><div class='cp-b'>"+POP_ALL.map(li).join("")+"</div><div class='cp-f'><button type='button' class='cp-off'>次から開かない</button><button type='button' class='cp-ok'>とじる</button></div></div>";
-    const close=()=>{ b.remove(); document.removeEventListener("keydown",esk); if(f0&&f0.focus) f0.focus(); }, esk=e=>{ if(e.key==="Escape") close(); };
-    b.addEventListener("click",e=>{ if(e.target.closest(".cp-off")){ try{ localStorage.setItem(KEY,c.id); }catch(x){} close(); } else if(e.target===b||e.target.closest(".cp-x,.cp-ok")) close(); });
-    document.addEventListener("keydown",esk); document.body.appendChild(b); b.querySelector(".cp-ok").focus({preventScroll:true}); }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",note); else note();
   if(location.protocol==="file:") return;
   const mine=((document.querySelector('meta[name="app-build"]')||{}).content)||"";
   let last=0, shown=false;
@@ -120161,7 +120188,7 @@ window.an3Debug=A3;
       const m=txt.match(/name="app-build" content="([^"]+)"/), c=txt.match(/name="app-changes" content="([^"]*)"/);
       if(m&&mine&&m[1]!==mine&&m[1].indexOf("APP_BUILD")<0) show(c&&c[1].indexOf("APP_CHANGES")<0?c[1]:""); }catch(e){} }
   function show(chg){ shown=true; const b=document.createElement("button"); b.id="updBar"; b.type="button";
-    b.innerHTML="新しい版があります。<b>タップで更新</b>"+(chg?"<span class='upd-chg'>変わったところ："+chg+"</span>":"");
+    b.innerHTML="新しい版があります。<b>タップで更新</b>";
     b.addEventListener("click",()=>location.reload()); document.body.appendChild(b); }
   setTimeout(()=>check(true),4000);
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden) check(false); });
